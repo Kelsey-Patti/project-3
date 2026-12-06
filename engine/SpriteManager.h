@@ -1,32 +1,9 @@
-// #pragma once
-
-// #include <unordered_map>
-
-// #include "MathUtil.h"
-// #include <SFML/Graphics/Sprite.hpp>
-// #include <SFML/Graphics/Texture.hpp>
-
-// namespace ECSEngine {
-
-// using SpriteID = size_t;
-
-// class SpriteManager {
-// public:
-//     SpriteManager() = default;
-//     ~SpriteManager() = default;
-//     [[nodiscard]] SpriteID RegisterTexture(const std::string& texturePath, const Rect& sourceRect);
-//     sf::Sprite& GetSprite(SpriteID id);
-
-// private:
-// };
-
-// }  // namespace ECSEngine
-
 #pragma once
 
 #include <unordered_map>
 #include <vector>
-
+#include <memory>
+#include <string>   
 #include "MathUtil.h"
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Shader.hpp>
@@ -52,12 +29,17 @@ public:
 	const Animation& GetAnimation(const std::string& name);
 	std::shared_ptr<sf::Shader> GetShader(const std::string& name);
     sf::Texture &GetTexture() {return mTexture;};
-	std::unordered_map<std::string, std::shared_ptr<sf::Shader>> mShaders;
 
 private:
+	std::unordered_map<std::string, std::shared_ptr<sf::Shader>> mShaders;
     std::vector<sf::Sprite> mSprites;
-    sf::Texture mTexture;
 	std::unordered_map<std::string, Animation> mAnims;
+
+    int mRowMinY;
+    int mRowMaxY;
+    int mColMinX;
+    sf::Texture mTexture;
+    std::unordered_map<std::string, SpriteID> mSpriteMap;
 };
 
 }  // namespace ECSEngine

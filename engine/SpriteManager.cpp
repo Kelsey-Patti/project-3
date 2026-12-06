@@ -1,28 +1,67 @@
-// #include "SpriteManager.h"
-
-// namespace ECSEngine {
-
-// SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Rect& sourceRect) {
-//     return 0;
-// }
-
-// sf::Sprite& SpriteManager::GetSprite(SpriteID id) {
-//     static sf::Texture dummyTexture;
-//     static sf::Sprite dummy(dummyTexture);
-//     return dummy;
-// }
-
-// }  // namespace ECSEngine
+#include <algorithm>
+#include <stdexcept>
+#include <string>
 #include "SpriteManager.h"
 
 namespace ECSEngine {
 
+SpriteManager::SpriteManager() : mRowMinY(0), mRowMaxY(0), mColMinX(0) {
+    if (!mTexture.resize({4096, 4096})) {
+        std::cerr << "Failed to create texture atlas\n";
+    }
+}
 SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Rect& sourceRect) {
     // update to combine into big texture
 
+    std::string key = texturePath + ":" +
+    std::to_string(sourceRect.topLeft.x) + ":" +
+    std::to_string(sourceRect.topLeft.y) + ":" +
+    std::to_string(sourceRect.width) + ":" +
+    std::to_string(sourceRect.height);
+    if (mSpriteMap.find(key) != mSpriteMap.end()) {
+        return mSpriteMap.at(key);
+    }
+
+    sf::IntRect bounds{
+        {static_cast<int>(sourceRect.topLeft.x),
+         static_cast<int>(sourceRect.topLeft.y)},
+        {static_cast<int>(sourceRect.width),
+         static_cast<int>(sourceRect.height)}
+    };
+
+    sf::Texture tex;
+    if (!tex.loadFromFile(texturePath, false, bounds)) {
+        throw std::runtime_error("Failed to load sprite: " + texturePath);
+    }
+
+    int width = static_cast<int>(tex.getSize().x);
+    int height = static_cast<int>(tex.getSize().y);
+
+    // Start a new row if the sprite doesn't fit horizontally
+    if (mColMinX + width > static_cast<int>(mTexture.getSize().x)) {
+        mRowMinY = mRowMaxY;
+        mColMinX = 0;
+    }
+
+    // Make sure there is enough space in the atlas
+    if (width > static_cast<int>(mTexture.getSize().x) || mRowMinY + height > static_cast<int>(mTexture.getSize().y)) {
+        throw std::runtime_error("Texture atlas is full");
+    }
+
+    // Copy the sprite into the atlas
+    mTexture.update(tex, {static_cast<unsigned int>(mColMinX),static_cast<unsigned int>(mRowMinY)});
+
+    // Create a sprite referencing its region in the atlas
+    sf::IntRect atlasBounds{{mColMinX, mRowMinY},{width, height}};
+
     SpriteID id = mSprites.size();
-    sf::IntRect bounds{{static_cast<int>(sourceRect.topLeft.x), static_cast<int>(sourceRect.topLeft.y)}, {static_cast<int>(sourceRect.width), static_cast<int>(sourceRect.height)}};
-    mSprites.emplace_back(sf::Sprite(mTexture, bounds));
+    mSprites.emplace_back(mTexture, atlasBounds);
+
+    // Update the position for the next sprite
+    mColMinX += width;
+    mRowMaxY = std::max(mRowMaxY, mRowMinY + height);
+    mSpriteMap[key] = id;
+
     return id;
 }
 

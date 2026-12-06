@@ -17,8 +17,9 @@ public:
     SpriteID textureID;
     Rect bounds;
     bool worldSpace;	// If false, this sprite is drawn in screen space instead of world space
-	uint8_t layer;		// from 0 to layer_max=255
-	std::string shader;
+	int layer =2;	
+	std::string shader = "main";	
+	float scale = 1.f;
 private:
 };
 
