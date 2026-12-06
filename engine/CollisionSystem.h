@@ -210,6 +210,10 @@ private:
         CollisionComponent& c1 = eManager.template GetComponent<CollisionComponent>(staticO.GetID());
         CollisionComponent& c2 = eManager.template GetComponent<CollisionComponent>(dynamic.GetID());
 
+        //fix stuck on corners
+        MovementComponent& movement =eManager.template GetComponent<MovementComponent>(dynamic.GetID());
+        bool isPlayer = eManager.template HasComponent<ScoreComponent>(dynamic.GetID());
+
         std::vector<bool> oldOverlaps{false, false, false, false};
         Rect box1 = c1.previousCollisionBox;
         Rect box2 = c2.previousCollisionBox;
@@ -228,6 +232,9 @@ private:
 
         if (oldOverlaps[2] && !oldOverlaps[0] && !oldOverlaps[1]) {
             c2.onCeiling = 1;
+            if (isPlayer && movement.velocity.y < 0.f) {
+                movement.velocity.y = 0.f;
+            }
             //float diff = c2.collisionBox.topLeft.y - (c1.collisionBox.topLeft.y + c1.collisionBox.height);
             float diff = dynamicBox.topLeft.y- (staticBox.topLeft.y + staticBox.height);
             LocationComponent& l2 = eManager.template GetComponent<LocationComponent>(dynamic.GetID());
@@ -252,11 +259,17 @@ private:
 
         else if (oldOverlaps[1]) {
             c2.onRightWall = 1;
+            if (isPlayer && movement.velocity.x > 0.f) {
+                movement.velocity.x = 0.f;
+            }
             float diff = dynamicBox.topLeft.x + dynamicBox.width - staticBox.topLeft.x;
             LocationComponent& l2 = eManager.template GetComponent<LocationComponent>(dynamic.GetID());
             l2.loc = l2.loc - Point2D{diff + 1, 0.f};
         } else if (oldOverlaps[0]) {
             c2.onLeftWall = 1;
+            if (isPlayer && movement.velocity.x < 0.f) {
+                movement.velocity.x = 0.f;
+            }
             float diff = dynamicBox.topLeft.x - (staticBox.topLeft.x + staticBox.width);
             LocationComponent& l2 = eManager.template GetComponent<LocationComponent>(dynamic.GetID());
             l2.loc = l2.loc - Point2D{diff - 1, 0.f};

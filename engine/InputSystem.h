@@ -28,6 +28,7 @@
 #include "scene.h"
 #include "Keyboard.h"
 #include <algorithm>
+#include "TongueComponent.h"
 
 namespace ECSEngine {
 
@@ -60,6 +61,16 @@ public:
                 if (entityManager.IsValid(player)&&entityManager.template HasComponent<MovementComponent>(player)&&entityManager.template HasComponent<CollisionComponent>(player)){
                     MovementComponent& movement = entityManager.template GetComponent<MovementComponent>(player);
 
+                    if (entityManager.template HasComponent<TongueComponent>(player)) {
+
+                        TongueComponent& tongue =
+                            entityManager.template GetComponent<TongueComponent>(player);
+
+                        if (tongue.state == TongueState::Attached) {
+                            input.lastKeydown = input.keydown;
+                            continue;
+                        }
+                    }
                     CollisionComponent& collisionPlayer = entityManager.template GetComponent<CollisionComponent>(player);
                     float acceleration;
 

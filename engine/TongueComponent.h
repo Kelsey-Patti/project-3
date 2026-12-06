@@ -7,7 +7,8 @@ namespace ECSEngine {
 enum class TongueState {
     Idle,
     Extending,
-    Retracting
+    Retracting,
+    Attached
 };
 
 class TongueComponent {
@@ -18,9 +19,12 @@ public:
     Point2D tongueDirection{0.f, 0.f};
     Point2D anchorPoint{0.f, 0.f};
     float tongueLength = 0.f;
-    float maxLength = 400.f;
-    float extensionSpeed = 25.f;
+    float maxLength = 450.f;
+    float extensionSpeed = 45.f;
     float retractionSpeed = 25.f;
-    float pullSpeed = 15.f;
+    float restLength = 0.f;
+    float minLength = 30.f;
+    float reelSpeed = 10.f;
+
 };
 } // namespace ECSEngine

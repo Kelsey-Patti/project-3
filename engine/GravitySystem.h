@@ -25,7 +25,8 @@ public:
 				grav.disabledTimer--;
 			} else {
 				float mul = vel.velocity.y > 0 ? 2.f : 1.f;
-				vel.velocity = vel.velocity + mul * grav.acceleration;
+				vel.velocity = vel.velocity + grav.acceleration;
+				vel.velocity.y = std::min(vel.velocity.y, 10.f);
 			}
 		}
 		return kContinue;
