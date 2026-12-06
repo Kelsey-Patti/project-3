@@ -25,8 +25,12 @@ private:
 
 class AnimationComponent {
 public:
-	int currentFrame;
-	std::string anim;
+	size_t currentFrame;
+	std::string anim = "";
+	bool repeatAnim = false;
+	bool doneAnim = true;
+	int framesPerSprite = 3;
+	int framesToChange = 3;
 };
 
 }  // namespace ECSEngine

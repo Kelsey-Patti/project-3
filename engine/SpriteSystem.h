@@ -44,8 +44,17 @@ public:
 				AnimationComponent& anim = eManager.template GetComponent<AnimationComponent>(e->GetID());
 				const Animation& frames = engine->GetSpriteManager().GetAnimation(anim.anim);
 				if (!frames.empty()) {
-					anim.currentFrame = (anim.currentFrame + 1) % frames.size();
-					spriteC.textureID = frames[anim.currentFrame];
+					if (anim.framesToChange <= 0) {
+						if (!anim.currentFrame + 1 >= frames.size() || anim.repeatAnim) {
+							anim.currentFrame = (anim.currentFrame + 1) % frames.size();
+							spriteC.textureID = frames[anim.currentFrame];
+						} else if (anim.currentFrame + 1 == frames.size() || !anim.repeatAnim) {
+							anim.doneAnim = true;
+						}
+						anim.framesToChange = anim.framesPerSprite;
+					} else {
+						anim.framesToChange -= 1;
+					}
 				}
 			}
 

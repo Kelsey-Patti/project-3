@@ -224,13 +224,13 @@ bool ECSEngine<Components...>::ProcessEvents() {
             if (key == sf::Keyboard::Scan::Escape) {
                 debug = !debug;
                 PressKey(Key::Escape);
-            } else if (key == sf::Keyboard::Scan::Right) {
+            } else if (key == sf::Keyboard::Scan::D) {
                 PressKey(Key::Right);
-            } else if (key == sf::Keyboard::Scan::Left) {
+            } else if (key == sf::Keyboard::Scan::A) {
                 PressKey(Key::Left);
-            } else if (key == sf::Keyboard::Scan::Up) {
+            } else if (key == sf::Keyboard::Scan::W) {
                 PressKey(Key::Up);
-            } else if (key == sf::Keyboard::Scan::Down) {
+            } else if (key == sf::Keyboard::Scan::S) {
                 PressKey(Key::Down);
             } else if (key == sf::Keyboard::Scan::Z) {
                 PressKey(Key::Z);
@@ -241,13 +241,13 @@ bool ECSEngine<Components...>::ProcessEvents() {
             sf::Keyboard::Scan key = keyReleased->scancode;
             if (key == sf::Keyboard::Scan::Escape) {
                 ReleaseKey(Key::Escape);
-            } else if (key == sf::Keyboard::Scan::Right) {
+            } else if (key == sf::Keyboard::Scan::D) {
                 ReleaseKey(Key::Right);
-            } else if (key == sf::Keyboard::Scan::Left) {
+            } else if (key == sf::Keyboard::Scan::A) {
                 ReleaseKey(Key::Left);
-            } else if (key == sf::Keyboard::Scan::Up) {
+            } else if (key == sf::Keyboard::Scan::W) {
                 ReleaseKey(Key::Up);
-            } else if (key == sf::Keyboard::Scan::Down) {
+            } else if (key == sf::Keyboard::Scan::S) {
                 ReleaseKey(Key::Down);
             } else if (key == sf::Keyboard::Scan::Z) {
                 ReleaseKey(Key::Z);

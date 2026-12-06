@@ -164,6 +164,8 @@ int main(int argc, char* argv[]) {
     LoadMap(engine, scene.get(), gResourcePath, "frog_world.map", 2);
 
     // Place player
+    ECSEngine::Rect frogBox{{0.f, 0.f}, 32.f, 32.f};
+    auto frogTile = [frogBox](int row, int col) { return frogBox + ECSEngine::Point2D(32 * row, 32 * col); };
     ECSEngine::Point2D playerPos(480.f, 512.f);
     ECSEngine::EntityID player = scene->GetEntityManager().CreateEntity("player");
     scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(player, {playerPos});
@@ -172,12 +174,39 @@ int main(int argc, char* argv[]) {
     scene->GetEntityManager().AddComponent<ECSEngine::GravityComponent>(player, {{0.f, 1.5f}, 0});
     scene->GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(player, {0, {}, {}});
     scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(34.f, 78.f), 62.f, 50.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 78.f), 64.f, 50.f}});
-    ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", ECSEngine::Rect{{0.f, 0.f}, 32.f, 32.f});
+    ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 0));
     scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite,ECSEngine::Rect{{32.f, 32.f}, 64.f, 64.f},true,2,"main",4.f});    
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(player, {player});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraShake>(player, {0, {0, 0}});
     scene->GetEntityManager().AddComponent<ECSEngine::TongueComponent>(player, {});
-    scene->GetEntityManager().AddComponent<ECSEngine::CameraFollower>(player, {});
+    scene->GetEntityManager().AddComponent<ECSEngine::CameraFollower>(player, {player});
+    scene->GetEntityManager().AddComponent<ECSEngine::AnimationComponent>(player, {0, "idle", true, false});
+
+    ECSEngine::SpriteID pIdle0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 0));
+    ECSEngine::SpriteID pIdle1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 1));
+    ECSEngine::SpriteID pIdle2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 4));
+    ECSEngine::SpriteID pIdle3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 2));
+    ECSEngine::SpriteID pIdle4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 3));
+    ECSEngine::Animation pIdle{5};
+    pIdle.push_back(pIdle0);
+    pIdle.push_back(pIdle1);
+    pIdle.push_back(pIdle2);
+    pIdle.push_back(pIdle3);
+    pIdle.push_back(pIdle4);
+    engine.GetSpriteManager().RegisterAnimation("idle", pIdle);
+
+    ECSEngine::SpriteID pWalk0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 11));
+    ECSEngine::SpriteID pWalk1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 12));
+    ECSEngine::SpriteID pWalk2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 13));
+    ECSEngine::SpriteID pWalk3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 14));
+    ECSEngine::SpriteID pWalk4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 15));
+    ECSEngine::Animation pWalk{5};
+    pWalk.push_back(pWalk0);
+    pWalk.push_back(pWalk1);
+    pWalk.push_back(pWalk2);
+    pWalk.push_back(pWalk3);
+    pWalk.push_back(pWalk4);
+    engine.GetSpriteManager().RegisterAnimation("walk", pWalk);
     
 
     // Setup score component
