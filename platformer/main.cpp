@@ -1,70 +1,72 @@
-// #include <fstream>
+/*
+#include <fstream>
 
-// #include "CameraSystem.h"
-// #include "CollisionComponent.h"
-// #include "CollisionLateSystem.h"
-// #include "CollisionSystem.h"
-// #include "ECSEngine.h"
-// #include "EntityManager.h"
-// #include "GravitySystem.h"
-// #include "InputComponent.h"
-// #include "InputSystem.h"
-// #include "LocationComponent.h"
-// #include "MathUtil.h"
-// #include "MovementSystem.h"
-// #include "ScoreComponent.h"
-// #include "ScoreSystem.h"
-// #include "SpawnComponent.h"
-// #include "SpawnSystem.h"
-// #include "SpriteComponent.h"
-// #include "SpriteManager.h"
-// #include "SpriteSystem.h"
+#include "CameraSystem.h"
+#include "CollisionComponent.h"
+#include "CollisionLateSystem.h"
+#include "CollisionSystem.h"
+#include "ECSEngine.h"
+#include "EntityManager.h"
+#include "GravitySystem.h"
+#include "InputComponent.h"
+#include "InputSystem.h"
+#include "LocationComponent.h"
+#include "MathUtil.h"
+#include "MovementSystem.h"
+#include "ScoreComponent.h"
+#include "ScoreSystem.h"
+#include "SpawnComponent.h"
+#include "SpawnSystem.h"
+#include "SpriteComponent.h"
+#include "SpriteManager.h"
+#include "SpriteSystem.h"
 
-// std::string gResourcePath = "../assets/";
-// #define COMPONENTS                                                                             \
-//     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
-//         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
-//         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-//         ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent
-// using Engine = ECSEngine::ECSEngine<COMPONENTS>;
+std::string gResourcePath = "../assets/";
+#define COMPONENTS                                                                             \
+    ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
+        ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
+        ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent
+using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
-// void LoadMap(Engine& engine, const std::string& path, const std::string& file) {}
+void LoadMap(Engine& engine, const std::string& path, const std::string& file) {}
 
-// int main(int argc, char* argv[]) {
-//     if (argc >= 3 && argv[1] == std::string("-path")) {
-//         gResourcePath = argv[2];
-//     }
-//     std::cout << "Usage: " << argv[0] << " [-path resource_path]\n";
-//     std::cout << "Using resource path: " << gResourcePath << "\n";
+int main(int argc, char* argv[]) {
+    if (argc >= 3 && argv[1] == std::string("-path")) {
+        gResourcePath = argv[2];
+    }
+    std::cout << "Usage: " << argv[0] << " [-path resource_path]\n";
+    std::cout << "Using resource path: " << gResourcePath << "\n";
 
-//     // Engine test code
-//     Engine engine(1024, 768, "Test Engine");
+    // Engine test code
+    Engine engine(1024, 768, "Test Engine");
 
-//     // Load sounds
+    // Load sounds
 
-//     // Load maps
+    // Load maps
 
-//     // Place player
+    // Place player
 
-//     // Setup score component
+    // Setup score component
 
-//     // Setup Camera
+    // Setup Camera
 
-//     // Add all systems
-//     auto& sm = engine.GetSystemManager();
-//     sm.AddSystem(std::make_unique<ECSEngine::CollisionLateSystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::CameraSystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
-//     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
+    // Add all systems
+    auto& sm = engine.GetSystemManager();
+    sm.AddSystem(std::make_unique<ECSEngine::CollisionLateSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::CameraSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
 
-//     engine.Run();
-//     return 0;
-// }
+    engine.Run();
+    return 0;
+}
+*/
 
 #include <fstream>
 #include <regex>
@@ -139,7 +141,8 @@ void LoadMap(Engine& engine, ECSEngine::SceneView<COMPONENTS>* scene, const std:
         int h = std::stoi(m[6].str());
         ECSEngine::Rect sBounds{{tlx, tly}, static_cast<float>(w), static_cast<float>(h)};
         ECSEngine::SpriteID sId = engine.GetSpriteManager().RegisterTexture(path + filename, sBounds);
-        tiles[tileChar[0]] = {sId, ECSEngine::Rect{{0.f, 0.f}, static_cast<float>(w), static_cast<float>(h)}, true};
+        std::shared_ptr<sf::Shader> shader = engine.GetSpriteManager().GetShader("main");
+        tiles[tileChar[0]] = {sId, ECSEngine::Rect{{0.f, 0.f}, static_cast<float>(w), static_cast<float>(h)}, true, 127, "main"};
 
         if (type == 2) {
             int bbx = std::stoi(m[7].str());
@@ -218,6 +221,9 @@ int main(int argc, char* argv[]) {
     engine.GetSoundManager().RegisterSound(gResourcePath + "sfx_gem.ogg", "sget");
     engine.GetSoundManager().RegisterSound(gResourcePath + "sfx_jump.ogg", "jump");
 
+    // Load shaders
+    engine.GetSpriteManager().RegisterShader(gResourcePath + "default.frag", "main");
+
     // Load maps
     LoadMap(engine, scene.get(), gResourcePath, "sky.map");
     LoadMap(engine, scene.get(), gResourcePath, "world.map");
@@ -232,7 +238,7 @@ int main(int argc, char* argv[]) {
     scene->GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(player, {0, {}, {}});
     scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(34.f, 32.f), 62.f, 96.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 32.f), 64.f, 96.f}});
     ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "spritesheet-characters-default.png", ECSEngine::Rect{{0.f, 0.f}, 128.f, 128.f});
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite, ECSEngine::Rect{ECSEngine::Point2D(32.f, 32.f), 64.f, 64.f}, true});
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite, ECSEngine::Rect{ECSEngine::Point2D(32.f, 32.f), 64.f, 64.f}, true, 127, "main"});
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(player, {player});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraShake>(player, {0, {0, 0}});
     
@@ -249,7 +255,7 @@ int main(int argc, char* argv[]) {
     for (int i = 0; i<3; i++){
         ECSEngine::EntityID digit = scene->GetEntityManager().CreateEntity("digit");
         scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(digit, {{10+(i*64), 10}});
-        scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(digit, {score.digitTextureID[0], ECSEngine::Rect{{0.f, 0.f}, 64.f, 64.f}, false});
+        scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(digit, {score.digitTextureID[0], ECSEngine::Rect{{0.f, 0.f}, 64.f, 64.f}, false, 127, "main"});
         score.digitID[i] = digit;
 
     }
