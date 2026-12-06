@@ -1,75 +1,71 @@
-// #include "SpriteManager.h"
-
-// namespace ECSEngine {
-
-// SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Rect& sourceRect) {
-//     return 0;
-// }
-
-// sf::Sprite& SpriteManager::GetSprite(SpriteID id) {
-//     static sf::Texture dummyTexture;
-//     static sf::Sprite dummy(dummyTexture);
-//     return dummy;
-// }
-
-// }  // namespace ECSEngine
-#include <SFML/Graphics/Image.hpp>
+#include <algorithm>
+#include <stdexcept>
+#include <string>
 #include "SpriteManager.h"
 
 namespace ECSEngine {
 
-SpriteManager::SpriteManager() : mTexture{sf::Vector2u{2048, 2048}}, mFreeSpace{1} {
-    sf::Vector2u texSize = mTexture.getSize();
-    mFreeSpace[0] = {{0, 0}, (float)texSize.x, (float)texSize.y};
+SpriteManager::SpriteManager() : mRowMinY(0), mRowMaxY(0), mColMinX(0) {
+    if (!mTexture.resize({4096, 4096})) {
+        std::cerr << "Failed to create texture atlas\n";
+    }
 }
-
 SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Rect& sourceRect) {
     // update to combine into big texture
-    if (!mFileLocations.contains(texturePath)) {
-        sf::Image newFile{texturePath};
-        sf::Vector2u imageSize = newFile.getSize();
-        bool placed = false;
-        Rect spaceFilled;
-        while (!placed) {
-            for (auto i = mFreeSpace.begin(); i != mFreeSpace.end(); i++) {
-                Rect& space = *i;
-                if (space.width >= imageSize.x && space.height >= imageSize.y) {
-                    placed = true;
-                    mTexture.update(newFile, {(unsigned int)space.topLeft.x, (unsigned int)space.topLeft.y});
-                    mFileLocations[texturePath] = {(unsigned int)space.topLeft.x, (unsigned int)space.topLeft.y};
-                    spaceFilled = space;
-                    mFreeSpace.erase(i);
-                    break;
-                }
-            }
-            if (!placed) {
-                std::cout << "resizing main texture\n";
-                sf::Vector2u texSize = mTexture.getSize();
-                for (Rect& space : mFreeSpace) {
-                    if (space.topLeft.x + space.width >= texSize.x) {
-                        space.width += texSize.x;
-                    }
-                    if (space.topLeft.y + space.height >= texSize.y) {
-                        space.height += texSize.y;
-                    }
-                }
-                if (!mTexture.resize(texSize * 2u)) {
-                    std::cout << "error resizing main texture\n";
-                }
-            }
-        }
-        mFreeSpace.emplace_back(Rect{spaceFilled.topLeft + Point2D{(int)imageSize.x, 0}, spaceFilled.width - imageSize.x, (float)imageSize.y});
-        mFreeSpace.emplace_back(Rect{spaceFilled.topLeft + Point2D{0, (int)imageSize.y}, spaceFilled.width, spaceFilled.height - imageSize.y});
+
+    std::string key = texturePath + ":" +
+    std::to_string(sourceRect.topLeft.x) + ":" +
+    std::to_string(sourceRect.topLeft.y) + ":" +
+    std::to_string(sourceRect.width) + ":" +
+    std::to_string(sourceRect.height);
+    if (mSpriteMap.find(key) != mSpriteMap.end()) {
+        return mSpriteMap.at(key);
     }
-    sf::Vector2u fileLoc = mFileLocations[texturePath];
+
+    sf::IntRect bounds{
+        {static_cast<int>(sourceRect.topLeft.x),
+         static_cast<int>(sourceRect.topLeft.y)},
+        {static_cast<int>(sourceRect.width),
+         static_cast<int>(sourceRect.height)}
+    };
+
+    sf::Texture tex;
+    if (!tex.loadFromFile(texturePath, false, bounds)) {
+        throw std::runtime_error("Failed to load sprite: " + texturePath);
+    }
+
+    int width = static_cast<int>(tex.getSize().x);
+    int height = static_cast<int>(tex.getSize().y);
+
+    // Start a new row if the sprite doesn't fit horizontally
+    if (mColMinX + width > static_cast<int>(mTexture.getSize().x)) {
+        mRowMinY = mRowMaxY;
+        mColMinX = 0;
+    }
+
+    // Make sure there is enough space in the atlas
+    if (width > static_cast<int>(mTexture.getSize().x) || mRowMinY + height > static_cast<int>(mTexture.getSize().y)) {
+        throw std::runtime_error("Texture atlas is full");
+    }
+
+    // Copy the sprite into the atlas
+    mTexture.update(tex, {static_cast<unsigned int>(mColMinX),static_cast<unsigned int>(mRowMinY)});
+
+    // Create a sprite referencing its region in the atlas
+    sf::IntRect atlasBounds{{mColMinX, mRowMinY},{width, height}};
 
     SpriteID id = mSprites.size();
-    Rect bounds = sourceRect + Point2D{(float)fileLoc.x, (float)fileLoc.y};
-    mSprites.emplace_back(bounds);
+    mSprites.emplace_back(mTexture, atlasBounds);
+
+    // Update the position for the next sprite
+    mColMinX += width;
+    mRowMaxY = std::max(mRowMaxY, mRowMinY + height);
+    mSpriteMap[key] = id;
+
     return id;
 }
 
-Rect& SpriteManager::GetSprite(SpriteID id) {
+sf::Sprite& SpriteManager::GetSprite(SpriteID id) {
     return mSprites[id];
 }
 
@@ -77,8 +73,19 @@ void SpriteManager::RegisterAnimation(const std::string& name, const Animation& 
 	mAnims[name] = {frames};
 }
 
-Animation& SpriteManager::GetAnimation(const std::string& name) {
+const Animation& SpriteManager::GetAnimation(const std::string& name) {
 	return mAnims[name];
+}
+
+void SpriteManager::RegisterShader(const std::string& path, const std::string& name) {
+	mShaders[name] = std::make_shared<sf::Shader>();
+    if (!mShaders[name]->loadFromFile(path, sf::Shader::Type::Fragment)) {
+        std::cout << "Failed to load shader at " << path << "\n";
+    }
+}
+
+std::shared_ptr<sf::Shader> SpriteManager::GetShader(const std::string& name) {
+	return mShaders[name];
 }
 
 }  // namespace ECSEngine

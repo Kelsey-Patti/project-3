@@ -60,7 +60,6 @@
 #define MATHUTIL_H
 
 #include <iostream>
-#include <cmath>
 
 namespace ECSEngine {
 

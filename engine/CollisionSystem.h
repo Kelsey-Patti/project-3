@@ -206,7 +206,6 @@ private:
     // will push the dynamic entity out of the static one based on
     // the previous frame's bounding boxes
     void StaticDynamicCollide(Entity staticO, Entity dynamic, EngineView<Components...>* engine, SceneView<Components...>* scene) {
-        (void)(engine);
         auto& eManager = scene->GetEntityManager();
         CollisionComponent& c1 = eManager.template GetComponent<CollisionComponent>(staticO.GetID());
         CollisionComponent& c2 = eManager.template GetComponent<CollisionComponent>(dynamic.GetID());

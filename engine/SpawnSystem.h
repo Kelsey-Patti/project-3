@@ -79,8 +79,11 @@ public:
             SpriteComponent spriteComponent;
             spriteComponent.textureID = spawn.spawnTextureID;
             spriteComponent.worldSpace = true;
-            auto& bounds = engine->GetSpriteManager().GetSprite(spawn.spawnTextureID);
-            spriteComponent.bounds = bounds;
+            auto& sprite = engine->GetSpriteManager().GetSprite(spawn.spawnTextureID);
+            auto bounds = sprite.getLocalBounds();
+            spriteComponent.bounds.topLeft = {bounds.position.x, bounds.position.y};
+            spriteComponent.bounds.width = bounds.size.x;
+            spriteComponent.bounds.height = bounds.size.y;
             entityManager.template AddComponent<SpriteComponent>(spawnedID, spriteComponent);
 
             CollisionComponent collision{}; //initializes collision flags to 0 ChatGPT (may change)

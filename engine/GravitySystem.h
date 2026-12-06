@@ -12,7 +12,6 @@ public:
 	
 	tSystemReturn Run(EngineView<Components...> *engine, SceneView<Components...> *scene) override
 	{
-		(void)(engine);
 		auto& eManager = scene->GetEntityManager();
 		for (auto e = eManager.begin(); e != eManager.end(); e++) {
 			if (!eManager.template HasComponent<GravityComponent>(e->GetID())) {

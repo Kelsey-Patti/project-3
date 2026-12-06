@@ -49,8 +49,7 @@ public:
         return name;
     }
 
-    tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override {
-        (void)(engine);
+    tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override { 
         auto& entityManager = scene->GetEntityManager();
         auto& windowManager = scene->GetWindowManager();
         for (const Entity& entity: entityManager){

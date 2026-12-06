@@ -28,7 +28,6 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override { 
-        (void)(engine);
         auto& entityManager = scene->GetEntityManager();
         ComponentStorage<ScoreComponent>& sc = entityManager.template GetComponentStorage<ScoreComponent>();
         for (size_t idx = 0; idx < sc.mStorage.size(); idx++){
