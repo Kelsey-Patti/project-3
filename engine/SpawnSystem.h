@@ -19,6 +19,7 @@
 #include <random>
 #include <vector>
 #include <cstdlib>
+
 #include "scene.h"
 namespace ECSEngine {
 
@@ -31,6 +32,7 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override {
+        sf::VertexArray vertices(sf::PrimitiveType::Triangles);
         auto& entityManager = scene->GetEntityManager();
         std::vector<EntityID> spawners;
         for (const Entity& entity: entityManager){
