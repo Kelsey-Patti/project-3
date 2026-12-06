@@ -238,7 +238,7 @@ private:
             //float diff = c2.collisionBox.topLeft.y - (c1.collisionBox.topLeft.y + c1.collisionBox.height);
             float diff = dynamicBox.topLeft.y- (staticBox.topLeft.y + staticBox.height);
             LocationComponent& l2 = eManager.template GetComponent<LocationComponent>(dynamic.GetID());
-            l2.loc = l2.loc - Point2D(0.f, diff - 1);
+            l2.loc = l2.loc - Point2D(0.f, diff);
         } else if (oldOverlaps[3]) {
             c2.onGround = 1;
             float diff = dynamicBox.topLeft.y + dynamicBox.height- staticBox.topLeft.y;
@@ -297,7 +297,7 @@ private:
     // ret[3]: r1 is below r2
     void RectOverlap(Rect r1, Rect r2, std::vector<bool> &ret) {
         ret[0] = ret[1] = ret[2] = ret[3] = false;
-        if (r1.topLeft.x > r2.topLeft.x + r2.width) {
+        if (r1.topLeft.x >= r2.topLeft.x + r2.width) {
             ret[1] = true;
         }
         if (r1.topLeft.x + r1.width < r2.topLeft.x) {
@@ -306,7 +306,7 @@ private:
         if (r1.topLeft.y + r1.height < r2.topLeft.y) {
             ret[2] = true;
         }
-        if (r1.topLeft.y > r2.topLeft.y + r2.height) {
+        if (r1.topLeft.y >= r2.topLeft.y + r2.height) {
             ret[3] = true;
         }
     }

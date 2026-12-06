@@ -169,7 +169,7 @@ int main(int argc, char* argv[]) {
     scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(player, {playerPos});
     scene->GetEntityManager().AddComponent<ECSEngine::RespawnComponent>(player, {playerPos});
     scene->GetEntityManager().AddComponent<ECSEngine::MovementComponent>(player, {{0, 0}});
-    scene->GetEntityManager().AddComponent<ECSEngine::GravityComponent>(player, {{0.f, 1.0f}, 0});
+    scene->GetEntityManager().AddComponent<ECSEngine::GravityComponent>(player, {{0.f, 1.5f}, 0});
     scene->GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(player, {0, {}, {}});
     scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(34.f, 78.f), 62.f, 50.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 78.f), 64.f, 50.f}});
     ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", ECSEngine::Rect{{0.f, 0.f}, 32.f, 32.f});

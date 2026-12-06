@@ -155,9 +155,9 @@ public:
                         movement.velocity.y = movement.velocity.y/2;
                     }
                     
-                    if (!collisionPlayer.onGround && movement.velocity.y > 0) {
-                        movement.velocity.y += 2.0f;
-                    }
+                    // if (!collisionPlayer.onGround && movement.velocity.y > 0) {
+                    //     movement.velocity.y += 2.0f;
+                    // }
                     if (input.keydown.test(Key::Down) && !collisionPlayer.onGround && movement.velocity.y>0){
                         movement.velocity.y += kDownFallingAcceleration;
                     }
