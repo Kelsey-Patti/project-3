@@ -126,6 +126,19 @@ struct Rect {
     return Rect(r.topLeft + p, r.width, r.height);
 }
 
+inline float Length(const Point2D& p) {
+    return std::sqrt(p.x * p.x + p.y * p.y);
+}
+
+inline Point2D Normalize(const Point2D& p) {
+    float length = Length(p);
+
+    if (length == 0.f) {
+        return Point2D(0.f, 0.f);
+    }
+    return (1.f / length) * p;
+}
+
 }  // namespace ECSEngine
 
 #endif  // MATHUTIL_H

@@ -64,23 +64,43 @@ public:
                     Point2D centerOffset(collision.collisionBox.width/2.f, collision.collisionBox.height/2.f);
                     Point2D pos = windowManager.WorldToWindow(location.loc+centerOffset);
 
-                    float hardLeft = camera.hardExclusion.topLeft.x;
-                    float hardRight = hardLeft + camera.hardExclusion.width;
-                    float softLeft = camera.softExclusion.topLeft.x;
-                    float softRight = softLeft + camera.softExclusion.width;
+                    // float hardLeft = camera.hardExclusion.topLeft.x;
+                    // float hardRight = hardLeft + camera.hardExclusion.width;
+                    // float softLeft = camera.softExclusion.topLeft.x;
+                    // float softRight = softLeft + camera.softExclusion.width;
+
+                    // float cameraChange = 0;
+                    // if (pos.x < hardLeft){
+                    //     cameraChange = pos.x-hardLeft;
+                    // }else if(pos.x <softLeft){
+                    //     cameraChange = camera.speed* (pos.x-softLeft);
+                    // }else if(pos.x >hardRight){
+                    //     cameraChange = pos.x-hardRight;
+                    // }else if(pos.x > softRight){
+                    //     cameraChange = camera.speed*(pos.x-softRight);
+                    // }
+
+                    // camera.position = camera.position + Point2D(cameraChange*camera.worldUnitsPerPixel, 0.f);
+                    float hardTop = camera.hardExclusion.topLeft.y;
+                    float hardBottom = hardTop + camera.hardExclusion.height;
+
+                    float softTop = camera.softExclusion.topLeft.y;
+                    float softBottom = softTop + camera.softExclusion.height;
 
                     float cameraChange = 0;
-                    if (pos.x < hardLeft){
-                        cameraChange = pos.x-hardLeft;
-                    }else if(pos.x <softLeft){
-                        cameraChange = camera.speed* (pos.x-softLeft);
-                    }else if(pos.x >hardRight){
-                        cameraChange = pos.x-hardRight;
-                    }else if(pos.x > softRight){
-                        cameraChange = camera.speed*(pos.x-softRight);
+
+                    if (pos.y < hardTop) {
+                        cameraChange = pos.y - hardTop;
+                    } else if (pos.y < softTop) {
+                        cameraChange = camera.speed * (pos.y - softTop);
+                    } else if (pos.y > hardBottom) {
+                        cameraChange = pos.y - hardBottom;
+                    } else if (pos.y > softBottom) {
+                        cameraChange = camera.speed * (pos.y - softBottom);
                     }
 
-                    camera.position = camera.position + Point2D(cameraChange*camera.worldUnitsPerPixel, 0.f);
+                    camera.position = camera.position +
+                        Point2D(0.f, cameraChange * camera.worldUnitsPerPixel);
                     windowManager.SetWorldCenter(camera.position + shake.offset);
 
                     shake.offset = 0.75 * shake.offset;

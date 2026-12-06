@@ -89,16 +89,18 @@
 #include "SpriteManager.h"
 #include "SpriteSystem.h"
 #include "scene.h"
+#include "TongueComponent.h"
+#include "TongueSystem.h"
 
 std::string gResourcePath = "assets/";
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::TongueComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
-void LoadMap(Engine& engine, ECSEngine::SceneView<COMPONENTS>* scene, const std::string& path, const std::string& file) {
+void LoadMap(Engine& engine,ECSEngine::SceneView<COMPONENTS>* scene,const std::string& path,const std::string& file,int layer = 2) {
     std::ifstream map(path + file);
     std::string line;
     std::smatch m;
@@ -139,7 +141,7 @@ void LoadMap(Engine& engine, ECSEngine::SceneView<COMPONENTS>* scene, const std:
         int h = std::stoi(m[6].str());
         ECSEngine::Rect sBounds{{tlx, tly}, static_cast<float>(w), static_cast<float>(h)};
         ECSEngine::SpriteID sId = engine.GetSpriteManager().RegisterTexture(path + filename, sBounds);
-        tiles[tileChar[0]] = {sId, ECSEngine::Rect{{0.f, 0.f}, static_cast<float>(w), static_cast<float>(h)}, true};
+        tiles[tileChar[0]] = {sId, ECSEngine::Rect{{0.f, 0.f}, static_cast<float>(w), static_cast<float>(h)}, true, layer};
 
         if (type == 2) {
             int bbx = std::stoi(m[7].str());
@@ -219,22 +221,26 @@ int main(int argc, char* argv[]) {
     engine.GetSoundManager().RegisterSound(gResourcePath + "sfx_jump.ogg", "jump");
 
     // Load maps
-    LoadMap(engine, scene.get(), gResourcePath, "sky.map");
-    LoadMap(engine, scene.get(), gResourcePath, "world.map");
+    LoadMap(engine, scene.get(), gResourcePath, "forest_far.map", -1);
+    LoadMap(engine, scene.get(), gResourcePath, "forest_middle.map", 0);
+    LoadMap(engine, scene.get(), gResourcePath, "forest_near.map", 1);
+
+    LoadMap(engine, scene.get(), gResourcePath, "frog_world.map", 2);
 
     // Place player
-    ECSEngine::Point2D playerPos(800.f, 510.f);
+    ECSEngine::Point2D playerPos(480.f, 512.f);
     ECSEngine::EntityID player = scene->GetEntityManager().CreateEntity("player");
     scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(player, {playerPos});
     scene->GetEntityManager().AddComponent<ECSEngine::RespawnComponent>(player, {playerPos});
     scene->GetEntityManager().AddComponent<ECSEngine::MovementComponent>(player, {{0, 0}});
     scene->GetEntityManager().AddComponent<ECSEngine::GravityComponent>(player, {{0.f, 1.5f}, 0});
     scene->GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(player, {0, {}, {}});
-    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(34.f, 32.f), 62.f, 96.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 32.f), 64.f, 96.f}});
-    ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "spritesheet-characters-default.png", ECSEngine::Rect{{0.f, 0.f}, 128.f, 128.f});
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite, ECSEngine::Rect{ECSEngine::Point2D(32.f, 32.f), 64.f, 64.f}, true});
+    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(32.f, 74.f), 62.f, 54.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 74.f), 64.f, 54.f}});
+    ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", ECSEngine::Rect{{0.f, 0.f}, 32.f, 32.f});
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite, ECSEngine::Rect{ECSEngine::Point2D(32.f, 32.f), 64.f, 64.f}, true, 2, 4.f});
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(player, {player});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraShake>(player, {0, {0, 0}});
+    scene->GetEntityManager().AddComponent<ECSEngine::TongueComponent>(player, {});
     
 
     // Setup score component
@@ -260,8 +266,10 @@ int main(int argc, char* argv[]) {
     float width = static_cast<float>(windowSize.x);
     float height = static_cast<float>(windowSize.y);
     ECSEngine::EntityID camera = scene->GetEntityManager().CreateEntity("camera");
-    ECSEngine::Rect hardRect{{width*0.1f, 0.f}, width*0.8f, height};
-    ECSEngine::Rect softRect{{width*0.3f, 0.f}, width*0.4f, height};
+    // ECSEngine::Rect hardRect{{width*0.1f, 0.f}, width*0.8f, height};
+    // ECSEngine::Rect softRect{{width*0.3f, 0.f}, width*0.4f, height};
+    ECSEngine::Rect hardRect{{0.f, height * 0.1f},width,height * 0.8f};
+    ECSEngine::Rect softRect{{0.f, height * 0.45f},width,height * 0.3f};
     scene->GetEntityManager().AddComponent<ECSEngine::CameraComponent>(camera, {{playerPos.x, playerPos.y - 128}, 1, hardRect, softRect, 0.1f});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraFollower>(camera, {player});
 
@@ -276,6 +284,7 @@ int main(int argc, char* argv[]) {
     sm.AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::CameraSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::TongueSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
     
     engine.Run();
