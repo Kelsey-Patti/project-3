@@ -276,6 +276,10 @@ void ECSEngine<Components...>::DebugDraw() {
             windowManager.DebugFrameRect(c.collisionBox + l.loc, 255, 0, 0);
         }
     }
+
+    sf::Sprite texAtlas(mSpriteManager.GetTexture());
+    texAtlas.setScale({0.5, 0.5});
+    windowManager.GetWindow()->draw(texAtlas);
 }
 
 template <typename... Components>
