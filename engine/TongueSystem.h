@@ -13,6 +13,7 @@ template <typename... Components>
 class TongueSystem : public System<Components...> {
 public:
     tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override{
+        (void)(engine);
         auto& entityManager = scene->GetEntityManager();
         auto& windowManager = scene->GetWindowManager();
         auto window = windowManager.GetWindow();

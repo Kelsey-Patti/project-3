@@ -29,6 +29,7 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override { 
+        (void)(engine);
         auto& entityManager = scene->GetEntityManager();
         for (const Entity& entity: entityManager){
             if (entityManager.IsValid(entity.GetID()) && entityManager.template HasComponent<LocationComponent>(entity.GetID()) &&entityManager.template HasComponent<MovementComponent>(entity.GetID())){

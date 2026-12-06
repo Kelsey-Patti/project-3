@@ -177,6 +177,7 @@ int main(int argc, char* argv[]) {
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(player, {player});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraShake>(player, {0, {0, 0}});
     scene->GetEntityManager().AddComponent<ECSEngine::TongueComponent>(player, {});
+    scene->GetEntityManager().AddComponent<ECSEngine::CameraFollower>(player, {});
     
 
     // Setup score component

@@ -12,6 +12,7 @@ public:
 	
 	tSystemReturn Run(EngineView<Components...> *engine, SceneView<Components...> *scene) override
 	{
+		(void)(engine);
 		auto& eManager = scene->GetEntityManager();
 		for (auto e = eManager.begin(); e != eManager.end(); e++) {
 			if (!eManager.template HasComponent<GravityComponent>(e->GetID())) {
@@ -25,7 +26,7 @@ public:
 				grav.disabledTimer--;
 			} else {
 				float mul = vel.velocity.y > 0 ? 2.f : 1.f;
-				vel.velocity = vel.velocity + grav.acceleration;
+				vel.velocity = vel.velocity + grav.acceleration * mul;
 				if (vel.velocity.y > 0.f) {
     				vel.velocity.y *= 0.95f;
 				}
