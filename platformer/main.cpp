@@ -19,6 +19,7 @@
 #include "SpawnSystem.h"
 #include "SpriteComponent.h"
 #include "SpriteManager.h"
+#include "ShaderManager.h"
 #include "SpriteSystem.h"
 #include "scene.h"
 #include "TongueComponent.h"
@@ -30,10 +31,11 @@ std::string gResourcePath = "assets/";
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::TongueComponent, ECSEngine::AnimationComponent
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent,        \
+        ECSEngine::TongueComponent, ECSEngine::AnimationComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
-void LoadMap(Engine& engine,ECSEngine::SceneView<COMPONENTS>* scene,const std::string& path,const std::string& file,int layer = 2) {
+void LoadMap(Engine& engine,ECSEngine::SceneView<COMPONENTS>* scene,const std::string& path,const std::string& file,int layer = 127) {
     std::ifstream map(path + file);
     std::string line;
     std::smatch m;
@@ -74,7 +76,7 @@ void LoadMap(Engine& engine,ECSEngine::SceneView<COMPONENTS>* scene,const std::s
         int h = std::stoi(m[6].str());
         ECSEngine::Rect sBounds{{tlx, tly}, static_cast<float>(w), static_cast<float>(h)};
         ECSEngine::SpriteID sId = engine.GetSpriteManager().RegisterTexture(path + filename, sBounds);
-        tiles[tileChar[0]] = {sId, ECSEngine::Rect{{0.f, 0.f}, static_cast<float>(w), static_cast<float>(h)}, true, layer};
+        tiles[tileChar[0]] = {sId, ECSEngine::Rect{{0.f, 0.f}, static_cast<float>(w), static_cast<float>(h)}, true, (uint8_t)layer, "main"};
 
         if (type == 2) {
             int bbx = std::stoi(m[7].str());
@@ -154,7 +156,7 @@ int main(int argc, char* argv[]) {
     engine.GetSoundManager().RegisterSound(gResourcePath + "sfx_jump.ogg", "jump");
 
     // Load shaders
-    engine.GetSpriteManager().RegisterShader(gResourcePath + "default.frag", "main");
+    scene->GetShaderManager().RegisterShader(gResourcePath + "default.frag", "main");
 
     // Load maps
     LoadMap(engine, scene.get(), gResourcePath, "forest_far.map", -1);

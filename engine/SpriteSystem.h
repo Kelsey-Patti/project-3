@@ -2,6 +2,7 @@
 
 #include <bitset>
 #include <unordered_map>
+#include <algorithm>
 
 #include "scene.h"
 #include "CameraComponent.h"
@@ -9,6 +10,7 @@
 #include "MathUtil.h"
 #include "SpriteManager.h"
 #include "SystemManager.h"
+#include "ShaderManager.h"
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <map>
@@ -72,7 +74,6 @@ public:
 		return kContinue;
     }
 private:
-	// appends 2 triangles to the given vertexarray that draw entity e
 	float GetParallax(int layer) {
 		switch (layer) {
 			case -1: return 0.1f;
@@ -83,29 +84,25 @@ private:
 			default: return 1.f;
 		}
 	}
+
+	// appends 2 triangles to the given vertexarray that draw entity e
 	void AddSprite(SceneView<Components...>* scene, sf::VertexArray& triangles, EntityID e, EngineView<Components...>* engine) {
 		static const Point2D corners[6] = {{0, 0}, {0, 1}, {1, 1}, {0, 0}, {1, 1}, {1, 0}};
 		SpriteComponent& spriteC = scene->GetEntityManager().template GetComponent<SpriteComponent>(e);
 		LocationComponent& loc = scene->GetEntityManager().template GetComponent<LocationComponent>(e);
-		sf::Sprite sprite = engine->GetSpriteManager().GetSprite(spriteC.textureID);
-
-		Point2D drawPos = loc.loc;
-		Point2D scale = spriteC.scale;
-		float scalef = spriteC.scale;
+		Point2D drawPos = spriteC.bounds.topLeft;
+		Point2D scale = {1, 1};
 		if (spriteC.worldSpace) {
-			auto& wManager = scene->GetWindowManager();
-			float parallax = GetParallax(spriteC.layer);
-			Point2D center = wManager.GetWorldCenter();
-			drawPos = drawPos + (1.f - parallax) * center;
-			drawPos = wManager.WorldToWindow(drawPos);
-			scalef /= wManager.GetWorldScale();
+			drawPos = drawPos + scene->GetWindowManager().WorldToWindow(loc.loc);
+			float scalef = spriteC.scale / scene->GetWindowManager().GetWorldScale();
+			scale = {scalef, scalef};
+		} else {
+			drawPos = drawPos + loc.loc;
 		}
-		sf::IntRect texBounds = sprite.getTextureRect();
-
-		scale = {texBounds.size.x * scalef,texBounds.size.y * scalef};
-
-		sf::Vector2f texPos{static_cast<float>(texBounds.position.x),static_cast<float>(texBounds.position.y)};	
-		sf::Vector2f texSize{static_cast<float>(texBounds.size.x),static_cast<float>(texBounds.size.y)};
+		scale = scale * Point2D{spriteC.bounds.width, spriteC.bounds.height};
+		Rect texBounds = engine->GetSpriteManager().GetSprite(spriteC.textureID);
+		sf::Vector2f texPos = {texBounds.topLeft.x, texBounds.topLeft.y};
+		sf::Vector2f texSize = {texBounds.width, texBounds.height};
 		for (int i = 0; i < 6; i++) {
 			sf::Vertex v;
 			Point2D vPos = drawPos + corners[i] * scale;

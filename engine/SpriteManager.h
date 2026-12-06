@@ -22,17 +22,17 @@ public:
     // the SpriteID is valid for the lifetime of the engine
     [[nodiscard]] SpriteID RegisterTexture(const std::string& texturePath, const Rect& sourceRect);
 	void RegisterAnimation(const std::string& name, const Animation& frames);
-	void RegisterShader(const std::string& path, const std::string& name);
     // returns the sf::Sprite associated with id
     // this is valid for the lifetime of the engine
-    sf::Sprite& GetSprite(SpriteID id);
-	const Animation& GetAnimation(const std::string& name);
-	std::shared_ptr<sf::Shader> GetShader(const std::string& name);
+    Rect& GetSprite(SpriteID id);
+	Animation& GetAnimation(const std::string& name);
     sf::Texture &GetTexture() {return mTexture;};
 
 private:
-	std::unordered_map<std::string, std::shared_ptr<sf::Shader>> mShaders;
-    std::vector<sf::Sprite> mSprites;
+    std::vector<Rect> mSprites;
+    sf::Texture mTexture;
+    std::vector<Rect> mFreeSpace;
+    std::unordered_map<std::string, sf::Vector2u> mFileLocations;
 	std::unordered_map<std::string, Animation> mAnims;
 
     int mRowMinY;
