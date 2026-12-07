@@ -99,7 +99,7 @@ private:
 		LocationComponent& loc = scene->GetEntityManager().template GetComponent<LocationComponent>(e);
 		sf::Sprite sprite = engine->GetSpriteManager().GetSprite(spriteC.textureID);
 
-		Point2D drawPos = loc.loc;
+		Point2D drawPos = loc.loc + spriteC.drawOffset;;
 		Point2D scale = spriteC.scale;
 		float scalef = 1.f;
 		if (spriteC.worldSpace) {

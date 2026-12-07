@@ -234,6 +234,18 @@ int main(int argc, char* argv[]) {
     engine.GetSpriteManager().RegisterAnimation("jumpN", pJumpN);
     engine.GetSpriteManager().RegisterAnimation("jumpNp", pJumpNPeak);
 
+    ECSEngine::SpriteID pPullN = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(1, 8));
+    ECSEngine::Animation pPullNAnim{pPullN};
+    engine.GetSpriteManager().RegisterAnimation("pullN", pPullNAnim);
+
+    ECSEngine::SpriteID pPullR = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(1, 9));
+    ECSEngine::Animation pPullRAnim{pPullR};
+    engine.GetSpriteManager().RegisterAnimation("pullR", pPullRAnim);
+
+    ECSEngine::SpriteID pPullL = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(1, 15));
+    ECSEngine::Animation pPullLAnim{pPullL};
+    engine.GetSpriteManager().RegisterAnimation("pullL", pPullLAnim);
+
     // Setup score component
     ECSEngine::ScoreComponent& score = scene->GetEntityManager().GetComponent<ECSEngine::ScoreComponent>(player);
     ECSEngine::Point2D start(832.f, 832.f);

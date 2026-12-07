@@ -20,6 +20,8 @@ public:
 	int layer =2;	
 	std::string shader = "main";	
 	Point2D scale = {1.f, 1.f};
+	Point2D drawOffset = {0.f, 0.f};
+
 private:
 };
 

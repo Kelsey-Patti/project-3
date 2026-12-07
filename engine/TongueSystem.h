@@ -6,7 +6,7 @@
 #include "TongueComponent.h"
 #include "LocationComponent.h"
 #include "CollisionComponent.h"
-
+#include "SpriteComponent.h"
 namespace ECSEngine {
 
 template <typename... Components>
@@ -97,10 +97,12 @@ public:
 
             if (!sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
                 tongue.state = TongueState::Retracting;
+                SpriteComponent& sprite =entityManager.template GetComponent<SpriteComponent>(id);
+                sprite.drawOffset.y = 0.f;
+
             } else {
 
-                MovementComponent& movement =
-                    entityManager.template GetComponent<MovementComponent>(id);
+                MovementComponent& movement = entityManager.template GetComponent<MovementComponent>(id);
 
                 // Shorten the maximum allowed tongue length
                 tongue.restLength = std::max(
@@ -141,17 +143,29 @@ public:
 
                 // Move the frog
                 location.loc = location.loc + pull;
-
+                if (Length(pull) > 0.f && entityManager.template HasComponent<AnimationComponent>(id) &&!collision.onGround) {
+                    AnimationComponent& anim = entityManager.template GetComponent<AnimationComponent>(id);
+                    std::string animationWanted;
+                    if (pull.x > 0.4f) {
+                        animationWanted = "pullR";
+                    } else if (pull.x < -0.4f) {
+                        animationWanted = "pullL";
+                    } else {
+                        animationWanted = "pullN";
+                    }
+                    if (anim.anim != animationWanted) {
+                        anim.PlayAnimation(animationWanted, true);
+                        SpriteComponent& sprite =entityManager.template GetComponent<SpriteComponent>(id);
+                        sprite.drawOffset.y = 32.f;
+                    }
                     // Calculate velocity toward the anchor
-                    float radialVelocity =
-                        movement.velocity.x * tongue.tongueDirection.x +
-                        movement.velocity.y * tongue.tongueDirection.y;
+                    float radialVelocity =movement.velocity.x * tongue.tongueDirection.x + movement.velocity.y * tongue.tongueDirection.y;
 
                     // Remove velocity away from the anchor
                     if (radialVelocity < 0.f) {
-                        movement.velocity = movement.velocity -
-                            radialVelocity * tongue.tongueDirection;
+                        movement.velocity = movement.velocity -radialVelocity * tongue.tongueDirection;
                     }
+                }
                 }
             }
         }
