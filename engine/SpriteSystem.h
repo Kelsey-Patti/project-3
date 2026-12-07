@@ -100,7 +100,7 @@ private:
 
 		Point2D drawPos = loc.loc;
 		Point2D scale = spriteC.scale;
-		float scalef = spriteC.scale;
+		float scalef = 1.f;
 		if (spriteC.worldSpace) {
 			auto& wManager = scene->GetWindowManager();
 			float parallax = GetParallax(spriteC.layer);
@@ -111,7 +111,7 @@ private:
 		}
 		sf::IntRect texBounds = sprite.getTextureRect();
 
-		scale = {texBounds.size.x * scalef,texBounds.size.y * scalef};
+		scale = scale * Point2D{texBounds.size.x * scalef,texBounds.size.y * scalef};
 
 		sf::Vector2f texPos{static_cast<float>(texBounds.position.x),static_cast<float>(texBounds.position.y)};	
 		sf::Vector2f texSize{static_cast<float>(texBounds.size.x),static_cast<float>(texBounds.size.y)};

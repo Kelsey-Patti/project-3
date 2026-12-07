@@ -175,39 +175,64 @@ int main(int argc, char* argv[]) {
     scene->GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(player, {0, {}, {}});
     scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(34.f, 78.f), 62.f, 50.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 78.f), 64.f, 50.f}});
     ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 0));
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite,ECSEngine::Rect{{32.f, 32.f}, 64.f, 64.f},true,2,"main",4.f});    
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite,ECSEngine::Rect{{32.f, 32.f}, 64.f, 64.f},true,2,"main",{4.f, 4.f}});    
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(player, {player});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraShake>(player, {0, {0, 0}});
     scene->GetEntityManager().AddComponent<ECSEngine::TongueComponent>(player, {});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraFollower>(player, {player});
-    scene->GetEntityManager().AddComponent<ECSEngine::AnimationComponent>(player, {0, "idle", true, false});
+    scene->GetEntityManager().AddComponent<ECSEngine::AnimationComponent>(player, {0, "idle", true, false, 5, 5});
 
+    // register animations
     ECSEngine::SpriteID pIdle0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 0));
-    ECSEngine::SpriteID pIdle1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 1));
-    ECSEngine::SpriteID pIdle2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 4));
-    ECSEngine::SpriteID pIdle3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 2));
-    ECSEngine::SpriteID pIdle4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 3));
-    ECSEngine::Animation pIdle{5};
-    pIdle.push_back(pIdle0);
-    pIdle.push_back(pIdle1);
-    pIdle.push_back(pIdle2);
-    pIdle.push_back(pIdle3);
-    pIdle.push_back(pIdle4);
+    ECSEngine::SpriteID pIdle1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(1, 0));
+    ECSEngine::SpriteID pIdle2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(3, 0));
+    ECSEngine::SpriteID pIdle3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(7, 0));
+    ECSEngine::SpriteID pIdle4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(7, 0));
+    ECSEngine::Animation pIdle{pIdle0, pIdle1, pIdle2, pIdle3, pIdle4, pIdle3, pIdle2, pIdle1};
     engine.GetSpriteManager().RegisterAnimation("idle", pIdle);
 
-    ECSEngine::SpriteID pWalk0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 11));
-    ECSEngine::SpriteID pWalk1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 12));
-    ECSEngine::SpriteID pWalk2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 13));
-    ECSEngine::SpriteID pWalk3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 14));
-    ECSEngine::SpriteID pWalk4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 15));
-    ECSEngine::Animation pWalk{5};
-    pWalk.push_back(pWalk0);
-    pWalk.push_back(pWalk1);
-    pWalk.push_back(pWalk2);
-    pWalk.push_back(pWalk3);
-    pWalk.push_back(pWalk4);
-    engine.GetSpriteManager().RegisterAnimation("walk", pWalk);
-    
+    ECSEngine::SpriteID pWalkR0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(11, 1));
+    ECSEngine::SpriteID pWalkR1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(12, 1));
+    ECSEngine::SpriteID pWalkR2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(13, 1));
+    ECSEngine::SpriteID pWalkR3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(14, 1));
+    ECSEngine::SpriteID pWalkR4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(15, 1));
+    ECSEngine::Animation pWalkR{pWalkR0, pWalkR1, pWalkR2, pWalkR3, pWalkR4};
+    engine.GetSpriteManager().RegisterAnimation("walkR", pWalkR);
+
+    ECSEngine::SpriteID pWalkL0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(11, 7));
+    ECSEngine::SpriteID pWalkL1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(12, 7));
+    ECSEngine::SpriteID pWalkL2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(13, 7));
+    ECSEngine::SpriteID pWalkL3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(14, 7));
+    ECSEngine::SpriteID pWalkL4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(15, 7));
+    ECSEngine::Animation pWalkL{pWalkL0, pWalkL1, pWalkL2, pWalkL3, pWalkL4};
+    engine.GetSpriteManager().RegisterAnimation("walkL", pWalkL);
+
+    ECSEngine::SpriteID pJumpR0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(7, 1));
+    ECSEngine::SpriteID pJumpR1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(8, 1));
+    ECSEngine::SpriteID pJumpR2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(9, 1));
+    ECSEngine::SpriteID pJumpR3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(10, 1));
+    ECSEngine::Animation pJumpR{pJumpR0, pJumpR1, pJumpR2, pJumpR3};
+    ECSEngine::Animation pJumpRPeak{pJumpR3};
+    engine.GetSpriteManager().RegisterAnimation("jumpR", pJumpR);
+    engine.GetSpriteManager().RegisterAnimation("jumpRp", pJumpRPeak);
+
+    ECSEngine::SpriteID pJumpL0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(7, 7));
+    ECSEngine::SpriteID pJumpL1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(8, 7));
+    ECSEngine::SpriteID pJumpL2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(9, 7));
+    ECSEngine::SpriteID pJumpL3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(10, 7));
+    ECSEngine::Animation pJumpL{pJumpL0, pJumpL1, pJumpL2, pJumpL3};
+    ECSEngine::Animation pJumpLPeak{pJumpL3};
+    engine.GetSpriteManager().RegisterAnimation("jumpL", pJumpL);
+    engine.GetSpriteManager().RegisterAnimation("jumpLp", pJumpLPeak);
+
+    ECSEngine::SpriteID pJumpN0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(7, 0));
+    ECSEngine::SpriteID pJumpN1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(8, 0));
+    ECSEngine::SpriteID pJumpN2 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(9, 0));
+    ECSEngine::SpriteID pJumpN3 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(10, 0));
+    ECSEngine::Animation pJumpN{pJumpN0, pJumpN1, pJumpN2, pJumpN3};
+    ECSEngine::Animation pJumpNPeak{pJumpN3};
+    engine.GetSpriteManager().RegisterAnimation("jumpN", pJumpN);
+    engine.GetSpriteManager().RegisterAnimation("jumpNp", pJumpNPeak);
 
     // Setup score component
     ECSEngine::ScoreComponent& score = scene->GetEntityManager().GetComponent<ECSEngine::ScoreComponent>(player);

@@ -38,6 +38,15 @@ public:
                 location.loc.x += movement.velocity.x;
                 location.loc.y += movement.velocity.y;
                 
+                // set sprite scale to face movement direction
+                // if (entityManager.template HasComponent<SpriteComponent>(entity.GetID())) {
+                //     SpriteComponent& sc = entityManager.template GetComponent<SpriteComponent>(entity.GetID());
+                //     if (movement.velocity.x < 0) {
+                //         sc.scale.x *= sc.scale.x < 0 ? 1 : -1;
+                //     } else {
+                //         sc.scale.x *= sc.scale.x > 0 ? 1 : -1;
+                //     }
+                // }
             }
         }
         return kContinue;

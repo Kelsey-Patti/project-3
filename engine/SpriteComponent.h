@@ -19,7 +19,7 @@ public:
     bool worldSpace;	// If false, this sprite is drawn in screen space instead of world space
 	int layer =2;	
 	std::string shader = "main";	
-	float scale = 1.f;
+	Point2D scale = {1.f, 1.f};
 private:
 };
 
@@ -31,6 +31,15 @@ public:
 	bool doneAnim = true;
 	int framesPerSprite = 3;
 	int framesToChange = 3;
+
+	void PlayAnimation(std::string newanim, bool repeat = true, int newframesPerSprite = 3) {
+		currentFrame = 0;
+		anim = newanim;
+		repeatAnim = repeat;
+		doneAnim = false;
+		framesPerSprite = newframesPerSprite;
+		framesToChange = newframesPerSprite;
+	}
 };
 
 }  // namespace ECSEngine
