@@ -77,15 +77,4 @@ const Animation& SpriteManager::GetAnimation(const std::string& name) {
 	return mAnims[name];
 }
 
-void SpriteManager::RegisterShader(const std::string& path, const std::string& name) {
-	mShaders[name] = std::make_shared<sf::Shader>();
-    if (!mShaders[name]->loadFromFile(path, sf::Shader::Type::Fragment)) {
-        std::cout << "Failed to load shader at " << path << "\n";
-    }
-}
-
-std::shared_ptr<sf::Shader> SpriteManager::GetShader(const std::string& name) {
-	return mShaders[name];
-}
-
 }  // namespace ECSEngine

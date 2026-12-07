@@ -31,6 +31,7 @@ public:
         auto& eManager = scene->GetEntityManager();
         auto& wManager = scene->GetWindowManager();
 		auto& sManager = engine->GetSpriteManager();
+		auto& shManager = scene->GetShaderManager();
 		std::map<int, std::map<std::string, sf::VertexArray>> layers;
 
         for (auto e = eManager.cbegin(); e != eManager.cend(); e++) {
@@ -71,8 +72,8 @@ public:
 				sf::RenderStates states;
 				states.texture = &sManager.GetTexture();
 
-				auto shader = sManager.GetShader(batch.first);
-				states.shader = shader.get();
+				auto shader = shManager.GetShader(batch.first);
+				states.shader = shader;
 
 				wManager.GetWindow()->draw(batch.second, states);
 			}

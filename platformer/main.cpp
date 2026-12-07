@@ -154,7 +154,7 @@ int main(int argc, char* argv[]) {
     engine.GetSoundManager().RegisterSound(gResourcePath + "sfx_jump.ogg", "jump");
 
     // Load shaders
-    engine.GetSpriteManager().RegisterShader(gResourcePath + "default.frag", "main");
+    scene->GetShaderManager().RegisterShader(gResourcePath + "default.frag", "main");
 
     // Load maps
     LoadMap(engine, scene.get(), gResourcePath, "forest_far.map", -1);
