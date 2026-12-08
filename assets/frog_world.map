@@ -1,5 +1,5 @@
 dictionary 2
-v tileset.png 383 387 16 12 0 0 64 64
+v tileset.png 383 387 16 12 0 0 64 48
 t tileset.png 144 272 32 32 0 0 64 64
 ^ tileset.png 144 272 16 16 0 0 64 64
 L tileset.png 144 288 16 16 0 0 64 64

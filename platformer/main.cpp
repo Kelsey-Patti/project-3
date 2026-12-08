@@ -80,7 +80,7 @@ void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMP
         ECSEngine::SpriteID sId = engine.GetSpriteManager().RegisterTexture(path + filename, sBounds);
         tiles[tileChar[0]] = {sId, ECSEngine::Rect{{0.f, 0.f}, static_cast<float>(w), static_cast<float>(h)}, true, layer};
 
-        if (type == 2) {
+        if (type == 2) {    
             int bbx = std::stoi(m[7].str());
             int bby = std::stoi(m[8].str());
             int bbw = std::stoi(m[9].str());
@@ -191,6 +191,10 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     ECSEngine::SpriteID pIdle4 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(7, 0));
     ECSEngine::Animation pIdle{pIdle0, pIdle1, pIdle2, pIdle3, pIdle4, pIdle3, pIdle2, pIdle1};
     engine.GetSpriteManager().RegisterAnimation("idle", pIdle);
+    ECSEngine::SpriteID sideEye0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(2, 9));
+    ECSEngine::SpriteID sideEye1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(3, 9));
+    ECSEngine::Animation pSideEye = {sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye0, sideEye1, sideEye1,sideEye1, sideEye1, sideEye1, sideEye1, sideEye1};
+    engine.GetSpriteManager().RegisterAnimation("sideEye", pSideEye);
 
     ECSEngine::SpriteID pWalkR0 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(11, 1));
     ECSEngine::SpriteID pWalkR1 = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(12, 1));
