@@ -49,22 +49,22 @@ public:
     WindowManager& GetWindowManager() override { return mWindowManager; }
 
     std::shared_ptr<SceneView<Components...>> GetScene() override
-	{
-		return mScenes.back();
-	}
-	std::shared_ptr<SceneView<Components...>> MakeScene() override
-	{
-		auto ptr = new ECSScene<Components...>(mWindowManager);
-		return std::shared_ptr<ECSScene<Components...>>(ptr);
-	}
-	void AddScene(std::shared_ptr<SceneView<Components...>> scene) override
-	{
-		mNewScenes.push_back(scene);
-	}
-	void PopScene()
-	{
-		mScenes.pop_back();
-	}
+    {
+        return mScenes.back();
+    }
+    std::shared_ptr<SceneView<Components...>> MakeScene() override
+    {
+        auto ptr = new ECSScene<Components...>(mWindowManager);
+        return std::shared_ptr<ECSScene<Components...>>(ptr);
+    }
+    void AddScene(std::shared_ptr<SceneView<Components...>> scene) override
+    {
+        mNewScenes.push_back(scene);
+    }
+    void PopScene()
+    {
+        mScenes.pop_back();
+    }
 
 
 private:
@@ -156,6 +156,10 @@ bool ECSEngine<Components...>::ProcessEvents() {
                     PopScene();
                 }else{
                     PressKey(Key::P);
+                }
+            }else if (key == sf::Keyboard::Scan::Q){
+                if (GetScene()-> isPaused){
+                    mWindowManager.GetWindow()->close();
                 }
             }
         } else if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
