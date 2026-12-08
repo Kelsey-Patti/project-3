@@ -38,11 +38,12 @@ public:
     void CreateTitleScene(EngineView<Components...>* engine, SceneView<Components...>* scene, std::string resources){
         scene->isTitle = true;
         scene->GetShaderManager().RegisterShader(resources + "default.frag", "main");
+        scene->GetShaderManager().RegisterShader(resources + "rain.frag", "rain");
         auto& eManager = scene->GetEntityManager();
         EntityID background = eManager.CreateEntity("background");
         SpriteID bgTexture = engine->GetSpriteManager().RegisterTexture(resources+"MainTitleScreen.png", {{0.f,0.f}, 1024.f, 768.f});
         eManager.template AddComponent<LocationComponent>(background, {{0.f, 0.f}});
-        eManager.template AddComponent<SpriteComponent>(background,{bgTexture, {{0.f, 0.f}, 1024.f, 768.f},false, 0, "main", {1.f, 1.f}});
+        eManager.template AddComponent<SpriteComponent>(background,{bgTexture, {{0.f, 0.f}, 1024.f, 768.f},false, 0, "rain", {1.f, 1.f}});
 
         EntityID frog = eManager.CreateEntity("titleFrog");
         eManager.template AddComponent<LocationComponent>(frog, {{500.f, 75.f}});

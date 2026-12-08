@@ -80,6 +80,11 @@ public:
                         tongue.tongueLength = i;
                         tongue.restLength = i;
                         tongue.state = TongueState::Attached;
+                        EntityID slobberSpawner = entityManager.CreateEntity("slobberSpawner");
+                        LocationComponent loc{checkPoint};
+                        SpawnComponent spawner{slobberSpawner, "", tongue.slobber, 0, 1, 4};
+                        entityManager.template AddComponent<LocationComponent>(slobberSpawner, loc);
+                        entityManager.template AddComponent<SpawnComponent>(slobberSpawner, spawner);
                         break;
                     }
                 }
@@ -153,20 +158,6 @@ public:
                 // Move the frog
                 location.loc = location.loc + pull;
                 if (Length(pull) > 0.f && entityManager.template HasComponent<AnimationComponent>(id) &&!collision.onGround) {
-                    // AnimationComponent& anim = entityManager.template GetComponent<AnimationComponent>(id);
-                    // std::string animationWanted;
-                    // if (pull.x > 0.4f) {
-                    //     animationWanted = "pullR";
-                    // } else if (pull.x < -0.4f) {
-                    //     animationWanted = "pullL";
-                    // } else {
-                    //     animationWanted = "pullN";
-                    // }
-                    // if (anim.anim != animationWanted) {
-                    //     anim.PlayAnimation(animationWanted, true);
-                    //     SpriteComponent& sprite =entityManager.template GetComponent<SpriteComponent>(id);
-                    //     sprite.drawOffset.y = 32.f;
-                    // }
                     // Calculate velocity toward the anchor
                     float radialVelocity =movement.velocity.x * tongue.tongueDirection.x + movement.velocity.y * tongue.tongueDirection.y;
 
