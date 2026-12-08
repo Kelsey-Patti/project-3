@@ -25,7 +25,7 @@ public:
 			if (grav.disabledTimer > 0) {
 				grav.disabledTimer--;
 			} else {
-				float mul = vel.velocity.y > 0 ? 2.f : 1.f;
+				float mul = vel.velocity.y > 0 ? 1.5f : 1.f;
 				vel.velocity = vel.velocity + Point2D(grav.acceleration.x * mul, grav.acceleration.y * mul);
 				if (vel.velocity.y > 0.f) {
     				vel.velocity.y *= 0.95f;
