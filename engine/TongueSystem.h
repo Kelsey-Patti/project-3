@@ -129,8 +129,10 @@ public:
                 Point2D pull = excess * tongue.tongueDirection;
 
                 // Prevent pulling through surfaces
-                if (collision.onCeiling && pull.y < 0.f) {
-                    pull.y = 0.f;
+                if ((collision.onCeiling) && pull.y < 0.f) {
+                    tongue.state = TongueState::Retracting;
+                    movement.velocity.y = 0.f;
+                    continue;
                 }
 
                 if (collision.onGround && pull.y > 0.f) {
