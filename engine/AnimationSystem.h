@@ -39,10 +39,12 @@ public:
                 }
 
                 if (playerT.state == TongueState::Attached) {
-                    if (playerT.tongueDirection.x > 0) {
+                    if (playerM.velocity.x >0.5) {
                         dir = "R";
-                    } else if (playerT.tongueDirection.x < 0) {
+                    } else if (playerM.velocity.x < -0.5) {
                         dir = "L";
+                    }else{
+                        dir = "N";
                     }
                     if (anim.anim != "pull" + dir) {
                         anim.PlayAnimation("pull" + dir);
