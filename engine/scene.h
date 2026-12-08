@@ -20,6 +20,7 @@ public:
 	virtual ShaderManager& GetShaderManager() = 0;
 	virtual int GetFrame() = 0;
 	bool isPaused = false;
+	bool isTitle = false;
 };
 
 template <typename... Components>

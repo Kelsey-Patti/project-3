@@ -152,13 +152,13 @@ bool ECSEngine<Components...>::ProcessEvents() {
             } else if (key == sf::Keyboard::Scan::C) {
                 PressKey(Key::C);
             } else if (key == sf::Keyboard::Scan::P) {
-                if(GetScene()->isPaused){
+                if(GetScene()->isPaused || GetScene()->isTitle){
                     PopScene();
                 }else{
                     PressKey(Key::P);
                 }
             }else if (key == sf::Keyboard::Scan::Q){
-                if (GetScene()-> isPaused){
+                if (GetScene()-> isPaused ||GetScene()->isTitle){
                     mWindowManager.GetWindow()->close();
                 }
             }

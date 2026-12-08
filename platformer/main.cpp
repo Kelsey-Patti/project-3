@@ -320,6 +320,10 @@ int main(int argc, char* argv[]) {
     CreateGameplayScene(engine, scene.get());
     //CreatePauseScene(engine, scene.get());
     engine.AddScene(scene);
+    auto titleScene = engine.MakeScene();
+    ECSEngine::ControllerSystem<COMPONENTS> controller;
+    controller.CreateTitleScene(&engine, titleScene.get(), gResourcePath);
+    engine.AddScene(titleScene);
     scene->GetWindowManager().GetWindow()->setFramerateLimit(60);
     scene->GetWindowManager().SetWorldCenter({0.f, 384.f});
 
