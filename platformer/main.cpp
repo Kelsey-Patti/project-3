@@ -121,6 +121,8 @@ void LoadMap(Engine& engine,ECSEngine::SceneView<COMPONENTS>* scene,const std::s
                 uint8_t dmg = cTile == 'x' ? 1 : 0;
                 ECSEngine::CollisionComponent coll{1, dmg, 0, 0, 0, 0, 0, 0, 0, 0, tileBB[cTile], tileBB[cTile]};
                 scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(eTile, coll);
+            } else {
+                scene->GetEntityManager().GetComponent<ECSEngine::SpriteComponent>(eTile).shader = "rain";
             }
             if (cTile == 'S') {
                 // this is a spawner
@@ -145,6 +147,8 @@ int main(int argc, char* argv[]) {
     auto scene = engine.MakeScene();
     engine.AddScene(scene);
     scene->GetWindowManager().GetWindow()->setFramerateLimit(60);
+    sf::ContextSettings settings = scene->GetWindowManager().GetWindow()->getSettings();
+    std::cout << "OpenGL version: " << settings.majorVersion << "." << settings.minorVersion << "\n";
     scene->GetWindowManager().SetWorldCenter({0.f, 384.f});
 
     // Load sounds
@@ -155,6 +159,7 @@ int main(int argc, char* argv[]) {
 
     // Load shaders
     scene->GetShaderManager().RegisterShader(gResourcePath + "default.frag", "main");
+    scene->GetShaderManager().RegisterShader(gResourcePath + "rain.frag", "rain");
 
     // Load maps
     LoadMap(engine, scene.get(), gResourcePath, "forest_far.map", -1);

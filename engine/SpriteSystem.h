@@ -72,8 +72,16 @@ public:
 				sf::RenderStates states;
 				states.texture = &sManager.GetTexture();
 
-				auto shader = shManager.GetShader(batch.first);
+				sf::Shader* shader = shManager.GetShader(batch.first);
 				states.shader = shader;
+				if (batch.first == "rain") {
+					Rect wBounds = wManager.GetWindowBounds();
+					shader->setUniform("texture", sf::Shader::CurrentTexture);
+					shader->setUniform("resolution", sf::Vector2f(wBounds.width, wBounds.height));
+					shader->setUniform("time", (float)scene->GetFrame() / 60);	// since the cap is 60 fps
+					float wScale = wManager.GetWorldScale();
+					shader->setUniform("scale", sf::Vector2f(wScale, wScale));				// should convert a vector from window space to texture space
+				}
 
 				wManager.GetWindow()->draw(batch.second, states);
 			}
