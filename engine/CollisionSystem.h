@@ -19,6 +19,7 @@
 
 #include "ScoreComponent.h"
 #include "LocationComponent.h"
+#include "TongueComponent.h"
 
 namespace ECSEngine {
 
@@ -94,6 +95,10 @@ public:
                             // c1 static, c2 not
                             StaticDynamicCollide(e1, e2, engine, scene);
                             if (eManager.template HasComponent<ScoreComponent>(e2.GetID())) {
+                                bool fx = true;
+                                if (eManager.template HasComponent<TongueComponent>(e2.GetID()) && eManager.template GetComponent<TongueComponent>(e2.GetID()).state == TongueState::Attached) {
+                                    fx = false;
+                                }
                                 if (c1.doesDamage) {
                                     Damage(e2, eManager);
                                     if (eManager.template HasComponent<ScoreComponent>(e1.GetID())) {
@@ -103,17 +108,17 @@ public:
                                 if (c2.onGround) {
                                     MovementComponent& m2 = eManager.template GetComponent<MovementComponent>(e2.GetID());
                                     m2.velocity.y = 0;
-                                    if (!c2.prevOnGround) {
+                                    if (!c2.prevOnGround && fx) {
                                         eManager.template GetComponent<CameraShake>(e2.GetID()).offset.y = screenShake;
                                         engine->GetSoundManager().GetSound("land").play();
                                     }
                                     
                                 }
-                                if (c2.onLeftWall && !c2.prevOnLeftWall) {
+                                if (c2.onLeftWall && !c2.prevOnLeftWall && fx) {
                                     eManager.template GetComponent<CameraShake>(e2.GetID()).offset.x = -screenShake;
                                     engine->GetSoundManager().GetSound("wall").play();
                                 }
-                                if (c2.onRightWall && !c2.prevOnRightWall) {
+                                if (c2.onRightWall && !c2.prevOnRightWall && fx) {
                                     eManager.template GetComponent<CameraShake>(e2.GetID()).offset.x = screenShake;
                                     engine->GetSoundManager().GetSound("wall").play();
                                 }
@@ -133,6 +138,10 @@ public:
                             // c1 not, c2 static
                             StaticDynamicCollide(e2, e1, engine, scene);
                             if (eManager.template HasComponent<ScoreComponent>(e1.GetID())) {
+                                bool fx = true;
+                                if (eManager.template HasComponent<TongueComponent>(e1.GetID()) && eManager.template GetComponent<TongueComponent>(e1.GetID()).state == TongueState::Attached) {
+                                    fx = false;
+                                }
                                 if (c2.doesDamage) {
                                     Damage(e1, eManager);
                                     if (eManager.template HasComponent<ScoreComponent>(e2.GetID())) {
@@ -142,16 +151,16 @@ public:
                                 if (c1.onGround) {
                                     MovementComponent& m1 = eManager.template GetComponent<MovementComponent>(e1.GetID());
                                     m1.velocity.y = 0;
-                                    if (!c1.prevOnGround) {
+                                    if (!c1.prevOnGround && fx) {
                                         eManager.template GetComponent<CameraShake>(e1.GetID()).offset.y = screenShake;
                                         engine->GetSoundManager().GetSound("land").play();
                                     }
                                 }
-                                if (c1.onLeftWall && !c1.prevOnLeftWall) {
+                                if (c1.onLeftWall && !c1.prevOnLeftWall && fx) {
                                     eManager.template GetComponent<CameraShake>(e1.GetID()).offset.x = -screenShake;
                                     engine->GetSoundManager().GetSound("wall").play();
                                 }
-                                if (c1.onRightWall && !c1.prevOnRightWall) {
+                                if (c1.onRightWall && !c1.prevOnRightWall && fx) {
                                     eManager.template GetComponent<CameraShake>(e1.GetID()).offset.x = screenShake;
                                     engine->GetSoundManager().GetSound("wall").play();
                                 }
