@@ -5,6 +5,7 @@
 #include "InputComponent.h"
 #include "ControllerComponent.h"
 #include "Keyboard.h"
+#include "AnimationSystem.h"
 
 namespace ECSEngine {
 
@@ -49,10 +50,8 @@ public:
         eManager.template AddComponent<SpriteComponent>(frog, {frogTexture, {{0.f, 0.f}, 32.f, 32.f}, false, 2, "main", {12.f, 12.f}});
         eManager.template AddComponent<AnimationComponent>(frog, {0, "sideEye", true, false, 5, 5});
 
-        
-
-
         scene->GetSystemManager().AddSystem(std::make_unique<SpriteSystem<Components...>>());
+        scene->GetSystemManager().AddSystem(std::make_unique<AnimationSystem<Components...>>());
     }
 
 private:
@@ -81,6 +80,7 @@ private:
         eManager.template AddComponent<LocationComponent>(background, {{0.f, 0.f}});
         eManager.template AddComponent<SpriteComponent>(background,{bgTexture,{{0.f, 0.f}, 1024.f, 768.f},false,0,"pause_background", {1024.f, 768.f}});
 
+        scene->GetSystemManager().AddSystem(std::make_unique<AnimationSystem<Components...>>());
         scene->GetSystemManager().AddSystem(std::make_unique<SpriteSystem<Components...>>());
     }
 };

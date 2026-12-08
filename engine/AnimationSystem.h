@@ -26,6 +26,7 @@ public:
             AnimationComponent& anim = eManager.template GetComponent<AnimationComponent>(e->GetID());
 
             if (eManager.template HasComponent<TongueComponent>(e->GetID())) {
+                
                 CollisionComponent& playerC = eManager.template GetComponent<CollisionComponent>(e->GetID());
                 MovementComponent& playerM = eManager.template GetComponent<MovementComponent>(e->GetID());
                 TongueComponent& playerT = eManager.template GetComponent<TongueComponent>(e->GetID());
@@ -57,6 +58,11 @@ public:
             }
 
             SpriteComponent& spriteC = eManager.template GetComponent<SpriteComponent>(e->GetID());
+            if (anim.anim == "pullL"||anim.anim == "pullR"||anim.anim == "pullN"){
+                spriteC.drawOffset = {0.f, 32.f};
+            }else{
+                spriteC.drawOffset = {0.f, 0.f};
+                }
             const Animation& frames = sManager.GetAnimation(anim.anim);
             if (!frames.empty()) {
                 if (anim.framesToChange <= 0) {
