@@ -21,4 +21,11 @@ public:
 private:
 };
 
+class ParticleComponent {
+public:
+    Point2D velocity;
+    Point2D acceleration;
+    float lifetime;
+};
+
 }  // namespace ECSEngine

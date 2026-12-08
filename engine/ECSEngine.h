@@ -32,6 +32,7 @@ public:
     virtual std::shared_ptr<SceneView<Components...>> MakeScene() = 0;
     virtual void AddScene(std::shared_ptr<SceneView<Components...>> scene) = 0;
     virtual void PopScene() = 0;
+    virtual sf::Time DeltaTime() = 0;
 };
 
 template <typename... Components>
@@ -65,6 +66,7 @@ public:
     {
         mScenes.pop_back();
     }
+    sf::Time DeltaTime() override { return deltaTime; }
 
 
 private:
@@ -78,6 +80,9 @@ std::vector<std::shared_ptr<SceneView<Components...>>> mNewScenes;
     SpriteManager mSpriteManager;
     SoundManager mSoundManager;
     WindowManager mWindowManager;
+
+    sf::Clock clock;
+    sf::Time deltaTime;
 
     // For debugging - pause and step the engine
     bool running = true; 
@@ -96,6 +101,7 @@ ECSEngine<Components...>::~ECSEngine() {}
 template <typename... Components>
 void ECSEngine<Components...>::Run() {
     while (mWindowManager.GetWindow()->isOpen()) {
+        deltaTime = clock.restart();
 
         for (auto& scene : mNewScenes) {
             mScenes.push_back(scene);

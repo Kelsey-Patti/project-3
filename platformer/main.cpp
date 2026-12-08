@@ -35,7 +35,8 @@ std::string gResourcePath = "assets/";
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
         ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent,        \
-        ECSEngine::TongueComponent, ECSEngine::AnimationComponent, ECSEngine::GameControllerComponent
+        ECSEngine::TongueComponent, ECSEngine::AnimationComponent,                             \
+        ECSEngine::GameControllerComponent, ECSEngine::ParticleComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
 void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMPONENTS>* scene,const std::string& path,const std::string& file,int layer = 2) {
@@ -251,6 +252,9 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     ECSEngine::SpriteID pPullL = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(1, 15));
     ECSEngine::Animation pPullLAnim{pPullL};
     engine.GetSpriteManager().RegisterAnimation("pullL", pPullLAnim);
+
+    ECSEngine::SpriteID slobber = engine.GetSpriteManager().RegisterTexture(gResourcePath + "tileset.png", ECSEngine::Rect{{150, 30}, 8, 8});
+    scene->GetEntityManager().GetComponent<ECSEngine::TongueComponent>(player).slobber = slobber;
 
     // Setup score component
     ECSEngine::ScoreComponent& score = scene->GetEntityManager().GetComponent<ECSEngine::ScoreComponent>(player);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "MathUtil.h"
+#include "SpriteManager.h"
 
 namespace ECSEngine {
 
@@ -25,6 +26,6 @@ public:
     float restLength = 0.f;
     float minLength = 30.f;
     float reelSpeed = 10.f;
-
+    SpriteID slobber = 0;
 };
 } // namespace ECSEngine
