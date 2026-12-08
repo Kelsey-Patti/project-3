@@ -1,44 +1,46 @@
 dictionary 2
-n spritesheet-tiles-default.png 128 64 64 64 0 0 64 64
-U spritesheet-tiles-default.png 128 192 64 64 0 0 64 64
-H spritesheet-tiles-default.png 128 128 64 64 0 0 64 64
-T spritesheet-tiles-default.png 192 192 64 64 0 0 64 64
-o spritesheet-tiles-default.png 192 0 64 64 0 0 64 64
-( spritesheet-tiles-default.png 192 128 64 64 0 0 64 64
-) spritesheet-tiles-default.png 192 64 64 64 0 0 64 64
-X spritesheet-tiles-default.png 192 384 64 64 0 0 64 64
-[ spritesheet-tiles-default.png 192 320 64 64 0 0 64 64
-] spritesheet-tiles-default.png 192 256 64 64 0 0 64 64
-map origin 0 -1280 tile 64 64 size 16 32
-n..............n
-n....nnnnnn....n
-n..............n
-n........nnnn..n
-n..............n
-n....nnnn......n
-n..............n
-nnnnnn.........n
-n..............n
-n...nnnnn......n
-n..............n
-n.......nnnnn..n
-n..............n
-n..........nnnnn
-n..............n
-n......nnnn....n
-n..............n
-n..nnnnn.......n
-n..............n
-nnnnnn.........n
-n..............n
-n....nnnnn.....n
-n..............n
-n........nnnnn.n
-n..............n
-n......nnnn....n
-n..............n
-n..nnnnn.......n
-n..............n
-n.....nnnn.....n
-n..............n
-nnnnnnnnnnnnnnnn
+v tileset.png 383 387 16 12 0 0 64 64
+t tileset.png 144 272 32 32 0 0 64 64
+^ tileset.png 144 272 16 16 0 0 64 64
+L tileset.png 144 288 16 16 0 0 64 64
+l tileset.png 144 288 16 16 0 0 64 64
+7 tileset.png 160 272 16 16 0 0 64 64
+> tileset.png 160 288 16 16 0 0 64 64
+, tileset.png 160 288 16 16 0 0 64 64
+g tileset.png 100 310 16 16 0 0 64 64
+b tileset.png 100 293 16 16 0 0 64 64
+d tileset.png 100 326 16 16 0 0 64 64
+map origin -93 -1280 tile 64 64 size 18 33
+L>..............L>
+^7....vvvvvv....^7
+L>..............L>
+^7........vvvv..^7
+L>..............L>
+^7....vvvv......^7
+L>..............L>
+^7vvvvv.........^7
+L>..............L>
+^7...vvvvv......^7
+L>..............L>
+^7.......vvvvv..^7
+L>..............L>
+^7..........vvvv^7
+L>..............L>
+^7......vvvv....^7
+L>..............L>
+^7..vvvvv.......^7
+L>..............L>
+^7vvvvv.........^7
+L>..............L>
+^7....vvvvv.....^7
+L>..............L>
+^7........vvvvv.^7
+L>..............L>
+^7......vvvv....^7
+L>..............L>
+^7..vvvvv.......^7
+L>..............L>
+^7.....vvvv.....^7
+l,bbbbbbbbbbbbbbl,
+gggggggggggggggggg
+dddddddddddddddddd

@@ -1,5 +1,6 @@
 #include <fstream>
 #include <regex>
+#include <algorithm>
 
 #include "CameraSystem.h"
 #include "CollisionComponent.h"
@@ -103,7 +104,6 @@ void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMP
     int mh = std::stoi(m[6].str());
     ECSEngine::Point2D origin(ox, oy);
     ECSEngine::Point2D tileSize(tw, th);
-    ECSEngine::SpriteID star = engine.GetSpriteManager().RegisterTexture(path + "spritesheet-tiles-default.png", {{640.f, 320.f}, 64.f, 64.f});
 
     std::getline(map, line);
     for (int row = 0; row < mh; row++) {
@@ -118,14 +118,29 @@ void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMP
             scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(eTile, tiles[cTile]);
 
             if (type == 2) {
-                uint8_t dmg = cTile == 'x' ? 1 : 0;
-                ECSEngine::CollisionComponent coll{1, dmg, 0, 0, 0, 0, 0, 0, 0, 0, tileBB[cTile], tileBB[cTile]};
-                scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(eTile, coll);
-            }
-            if (cTile == 'S') {
-                // this is a spawner
-                ECSEngine::SpawnComponent sp{eTile, "Star", star, 120, 60, 10};
-                scene->GetEntityManager().AddComponent<ECSEngine::SpawnComponent>(eTile, sp);
+                if (cTile != 'b') {
+                    uint8_t dmg = cTile == 'x' ? 1 : 0;
+                    ECSEngine::CollisionComponent coll{1, dmg, 0, 0, 0, 0, 0, 0, 0, 0, tileBB[cTile], tileBB[cTile]};
+                    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(eTile, coll);
+                }
+                char x4[] = {'v', 'g', 'b', 'd', '7', '^', '>', 'L', 'l', ','};
+                char x2[] = {'t'};
+                if (std::find(std::begin(x4), std::end(x4), cTile) != std::end(x4)) {
+                    scene->GetEntityManager().GetComponent<ECSEngine::SpriteComponent>(eTile).scale = ECSEngine::Point2D(4, 4);
+                } else if (std::find(std::begin(x2), std::end(x2), cTile) != std::end(x2)) {
+                    scene->GetEntityManager().GetComponent<ECSEngine::SpriteComponent>(eTile).scale = ECSEngine::Point2D(2, 2);
+                }
+
+                char bushFront[] = {'l', ','};
+                if (std::find(std::begin(bushFront), std::end(bushFront), cTile) != std::end(bushFront)) {
+                    ECSEngine::EntityID bush = scene->GetEntityManager().CreateEntity("bush");
+                    ECSEngine::Point2D bpos(origin.x+col*tileSize.x, origin.y+row*tileSize.y);
+                    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(bush, {bpos});
+                    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(bush, tiles['b']);
+                    scene->GetEntityManager().GetComponent<ECSEngine::SpriteComponent>(bush).scale = ECSEngine::Point2D(4, 4);
+                }
+            } else {
+                scene->GetEntityManager().GetComponent<ECSEngine::SpriteComponent>(eTile).shader = "rain";
             }
         }
 

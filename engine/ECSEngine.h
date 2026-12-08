@@ -277,9 +277,9 @@ void ECSEngine<Components...>::DebugDraw() {
         }
     }
 
-    sf::Sprite texAtlas(mSpriteManager.GetTexture());
-    texAtlas.setScale({0.5, 0.5});
-    windowManager.GetWindow()->draw(texAtlas);
+    // sf::Sprite texAtlas(mSpriteManager.GetTexture());
+    // texAtlas.setScale({0.5, 0.5});
+    // windowManager.GetWindow()->draw(texAtlas);
 }
 
 template <typename... Components>
