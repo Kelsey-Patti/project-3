@@ -36,17 +36,26 @@ public:
 
 private:
     void CreatePauseScene(EngineView<Components...>* engine, SceneView<Components...>* scene, std::string resources) {
+        scene->GetShaderManager().RegisterShader(resources + "default.frag", "main");
+        scene->GetShaderManager().RegisterShader(resources + "pause_background.frag", "pause_background");
         auto& eManager = scene->GetEntityManager();
+
         EntityID pauseText = eManager.CreateEntity("pausedText");
-        SpriteID pauseTexture = engine->GetSpriteManager().RegisterTexture(resources + "forest_far.png", {{296.f, 376.f}, 1328.f, 272.f});
-        eManager.template AddComponent<LocationComponent>(pauseText, {{512.f, 384.f}});
+        SpriteID pauseTexture = engine->GetSpriteManager().RegisterTexture(resources + "paused_text.png", {{296.f, 376.f}, 1328.f, 272.f});
+        eManager.template AddComponent<LocationComponent>(pauseText, {{150.f, 384.f-32.f}});
         eManager.template AddComponent<SpriteComponent>(pauseText, {pauseTexture, {{0.f, 0.f}, 256.f, 64.f}, false, 2, "main", {0.25f, 0.25f}});
 
-        EntityID resume = eManager.CreateEntity("resumeButton");
-        SpriteID resumeTexture = engine->GetSpriteManager().RegisterTexture(resources + "resume_button.png", {{0.f, 0.f}, 256.f, 64.f});
-        eManager.template AddComponent<LocationComponent>(resume, {{512.f, 384.f}});
-        eManager.template AddComponent<SpriteComponent>(resume, {resumeTexture, {{0.f, 0.f}, 256.f, 64.f}, false, 2, "main"});
-        eManager.template AddComponent<InputComponent>(resume, {resume});
+        EntityID frog = eManager.CreateEntity("pausedFrog");
+        eManager.template AddComponent<LocationComponent>(frog, {{500.f, 75.f}});
+        SpriteID frogTexture = engine->GetSpriteManager().RegisterTexture(resources + "frog_spritesheets/frog_green_spritesheet.png", {{0.f, 0.f}, 32.f, 32.f});
+        eManager.template AddComponent<SpriteComponent>(frog, {frogTexture, {{0.f, 0.f}, 32.f, 32.f}, false, 2, "main", {12.f, 12.f}});
+        eManager.template AddComponent<AnimationComponent>(frog, {0, "idle", true, false, 5, 5});
+
+        EntityID background = eManager.CreateEntity("pauseBackground");
+
+        SpriteID bgTexture = engine->GetSpriteManager().RegisterTexture(resources + "forest_far.png",{{0.f, 0.f}, 1.f, 1.f});
+        eManager.template AddComponent<LocationComponent>(background, {{0.f, 0.f}});
+        eManager.template AddComponent<SpriteComponent>(background,{bgTexture,{{0.f, 0.f}, 1024.f, 768.f},false,0,"pause_background", {1024.f, 768.f}});
 
         scene->GetSystemManager().AddSystem(std::make_unique<SpriteSystem<Components...>>());
     }

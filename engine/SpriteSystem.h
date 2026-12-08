@@ -81,6 +81,10 @@ public:
 					shader->setUniform("time", ((float)scene->GetFrame() + 300) / 60);	// since the cap is 60 fps
 					float wScale = wManager.GetWorldScale();
 					shader->setUniform("scale", sf::Vector2f(wScale, wScale));				// should convert a vector from window space to texture space
+				}else if (batch.first == "pause_background"){
+					Rect wBounds = wManager.GetWindowBounds();
+					shader->setUniform("resolution", sf::Vector2f(wBounds.width, wBounds.height));
+					shader->setUniform("time", ((float)scene->GetFrame() + 300) / 60);
 				}
 
 				wManager.GetWindow()->draw(batch.second, states);
