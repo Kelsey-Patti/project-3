@@ -17,6 +17,7 @@ public:
 	virtual SystemManager<Components...> &GetSystemManager() = 0;
 	virtual tSceneReturn DoOneFrame(EngineView<Components...> *engine) = 0;
 	virtual ShaderManager& GetShaderManager() = 0;
+	virtual int GetFrame() = 0;
 };
 
 template <typename... Components>
@@ -39,10 +40,14 @@ public:
 	{
 		if (mSystemManager.Run(engine, this) == kExit)
 			return kSceneDone;
+		++frame;
 		return kSceneContinue;
 	}
 	ShaderManager& GetShaderManager() override {
 		return mShaderManager;
+	}
+	int GetFrame() override {
+		return frame;
 	}
 private:
 	template <typename... T>
@@ -54,5 +59,6 @@ private:
 	SystemManager<Components...> mSystemManager;
 	WindowManager mWindowManager;
 	ShaderManager mShaderManager;
+	int frame = 0;
 };
 }//namespace ECSEngine
