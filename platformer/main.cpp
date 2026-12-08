@@ -25,6 +25,8 @@
 #include "TongueComponent.h"
 #include "TongueSystem.h"
 #include "TongueRenderSystem.h"
+#include "ControllerComponent.h"
+#include "ControllerSystem.h"
 
 std::string gResourcePath = "assets/";
 #define COMPONENTS                                                                             \
@@ -274,6 +276,11 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     scene->GetEntityManager().AddComponent<ECSEngine::CameraComponent>(camera, {{playerPos.x, playerPos.y - 128}, 1, hardRect, softRect, 0.1f});
     scene->GetEntityManager().AddComponent<ECSEngine::CameraFollower>(camera, {player});
 
+    // add scene controller
+    ECSEngine::EntityID controller = scene->GetEntityManager().CreateEntity("controller");
+    scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(controller, {controller});
+    scene->GetEntityManager().AddComponent<ECSEngine::GameControllerComponent>(controller, {controller});
+
     // Add all systems
     
     auto& sm = scene->GetSystemManager();
@@ -290,25 +297,6 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     sm.AddSystem(std::make_unique<ECSEngine::TongueRenderSystem<COMPONENTS>>());
     
 }
-
-void CreatePauseScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::SceneView<COMPONENTS>* scene) {
-    scene->GetShaderManager().RegisterShader(gResourcePath + "default.frag", "main");
-    auto& eManager = scene->GetEntityManager();
-    ECSEngine::EntityID pauseText = eManager.CreateEntity("pausedText");
-    ECSEngine::SpriteID pauseTexture = engine.GetSpriteManager().RegisterTexture(gResourcePath + "paused_text.png", {{296.f, 376.f}, 1328.f, 272.f});
-    eManager.AddComponent<ECSEngine::LocationComponent>(pauseText, {{512.f, 384.f}});
-    eManager.AddComponent<ECSEngine::SpriteComponent>(pauseText, {pauseTexture, {{0.f, 0.f}, 256.f, 64.f}, false, 2, "main", {0.25f, 0.25f}});
-
-    ECSEngine::EntityID resume = eManager.CreateEntity("resumeButton");
-    ECSEngine::SpriteID resumeTexture = engine.GetSpriteManager().RegisterTexture(gResourcePath + "resume_button.png", {{0.f, 0.f}, 256.f, 64.f});
-    eManager.AddComponent<ECSEngine::LocationComponent>(resume, {{512.f, 384.f}});
-    eManager.AddComponent<ECSEngine::SpriteComponent>(resume, {resumeTexture, {{0.f, 0.f}, 256.f, 64.f}, false, 2, "main"});
-    eManager.AddComponent<ECSEngine::InputComponent>(resume, {resume});
-
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
-    }
-
-    
 
 int main(int argc, char* argv[]) {
     if (argc >= 3 && argv[1] == std::string("-path")) {
