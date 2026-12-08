@@ -33,7 +33,8 @@ std::string gResourcePath = "assets/";
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::TongueComponent, ECSEngine::AnimationComponent
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent,        \
+        ECSEngine::TongueComponent, ECSEngine::AnimationComponent, ECSEngine::GameControllerComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
 void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMPONENTS>* scene,const std::string& path,const std::string& file,int layer = 2) {
@@ -279,13 +280,14 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     // add scene controller
     ECSEngine::EntityID controller = scene->GetEntityManager().CreateEntity("controller");
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(controller, {controller});
-    scene->GetEntityManager().AddComponent<ECSEngine::GameControllerComponent>(controller, {controller});
+    scene->GetEntityManager().AddComponent<ECSEngine::GameControllerComponent>(controller, {controller, gResourcePath});
 
     // Add all systems
     
     auto& sm = scene->GetSystemManager();
     sm.AddSystem(std::make_unique<ECSEngine::CollisionLateSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::ControllerSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::TongueSystem<COMPONENTS>>());

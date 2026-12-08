@@ -236,6 +236,8 @@ bool ECSEngine<Components...>::ProcessEvents() {
                 PressKey(Key::Z);
             } else if (key == sf::Keyboard::Scan::C) {
                 PressKey(Key::C);
+            } else if (key == sf::Keyboard::Scan::P) {
+                PressKey(Key::P);
             }
         } else if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
             sf::Keyboard::Scan key = keyReleased->scancode;
@@ -253,6 +255,8 @@ bool ECSEngine<Components...>::ProcessEvents() {
                 ReleaseKey(Key::Z);
             } else if (key == sf::Keyboard::Scan::C) {
                 ReleaseKey(Key::C);
+            } else if (key == sf::Keyboard::Scan::P) {
+                ReleaseKey(Key::P);
             }
         }
     }
