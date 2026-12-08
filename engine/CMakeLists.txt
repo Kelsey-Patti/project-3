@@ -51,6 +51,7 @@ set(ECS_SYSTEM_FILES
     GravitySystem.h
     InputSystem.h
     ControllerSystem.h
+    AnimationSystem.h
 )
 
 set(ECS_MANAGER_FILES

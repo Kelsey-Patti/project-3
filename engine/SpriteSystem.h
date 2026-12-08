@@ -40,25 +40,6 @@ public:
             }
             SpriteComponent& spriteC = eManager.template GetComponent<SpriteComponent>(e->GetID());
 
-			// if AnimationComponent, animate
-			if (eManager.template HasComponent<AnimationComponent>(e->GetID())) {
-				AnimationComponent& anim = eManager.template GetComponent<AnimationComponent>(e->GetID());
-				const Animation& frames = engine->GetSpriteManager().GetAnimation(anim.anim);
-				if (!frames.empty()) {
-					if (anim.framesToChange <= 0) {
-						if (!anim.currentFrame + 1 >= frames.size() || anim.repeatAnim) {
-							anim.currentFrame = (anim.currentFrame + 1) % frames.size();
-							spriteC.textureID = frames[anim.currentFrame];
-						} else if (anim.currentFrame + 1 == frames.size() || !anim.repeatAnim) {
-							anim.doneAnim = true;
-						}
-						anim.framesToChange = anim.framesPerSprite;
-					} else {
-						anim.framesToChange -= 1;
-					}
-				}
-			}
-
 			sf::VertexArray& triangles = layers[spriteC.layer][spriteC.shader];
 
 			triangles.setPrimitiveType(sf::PrimitiveType::Triangles);

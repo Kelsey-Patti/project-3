@@ -90,33 +90,15 @@ public:
                             if (movement.velocity.x + acceleration <= kMaxRunVelocity) {
                                 movement.velocity.x += acceleration;
                             }
-                            if (collisionPlayer.onGround && playerAnims.anim != "walkR") {
-                                playerAnims.PlayAnimation("walkR");
-                            } else if (!collisionPlayer.onGround && playerAnims.doneAnim && playerAnims.anim != "jumpRp") {
-                                playerAnims.PlayAnimation("jumpRp", false);
-                                playerAnims.doneAnim = true;
-                            }
                         }else if (input.keydown.test(Key::Left)){
                             if (movement.velocity.x - acceleration >= -kMaxRunVelocity) {
                                 movement.velocity.x -= acceleration;
-                            }
-                            if (collisionPlayer.onGround && playerAnims.anim != "walkL") {
-                                playerAnims.PlayAnimation("walkL");
-                            } else if (!collisionPlayer.onGround && playerAnims.doneAnim && playerAnims.anim != "jumpLp") {
-                                playerAnims.PlayAnimation("jumpLp", false);
-                                playerAnims.doneAnim = true;
                             }
                         }else{
                             if (movement.velocity.x <0){
                                 movement.velocity.x = std::min(acceleration+movement.velocity.x, 0.0f);
                             }else if (movement.velocity.x >0){
                                 movement.velocity.x = std::max(movement.velocity.x-acceleration, 0.0f);
-                            }
-                            if (collisionPlayer.onGround && playerAnims.anim != "idle") {
-                                playerAnims.PlayAnimation("idle");
-                            } else if (!collisionPlayer.onGround && playerAnims.doneAnim && playerAnims.anim != "jumpNp") {
-                                playerAnims.PlayAnimation("jumpNp", false);
-                                playerAnims.doneAnim = true;
                             }
                         }
 

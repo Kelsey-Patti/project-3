@@ -27,6 +27,7 @@
 #include "TongueRenderSystem.h"
 #include "ControllerComponent.h"
 #include "ControllerSystem.h"
+#include "AnimationSystem.h"
 
 std::string gResourcePath = "assets/";
 #define COMPONENTS                                                                             \
@@ -298,6 +299,7 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     sm.AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::CameraSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::AnimationSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::TongueRenderSystem<COMPONENTS>>());
