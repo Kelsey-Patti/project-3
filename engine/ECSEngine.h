@@ -152,7 +152,11 @@ bool ECSEngine<Components...>::ProcessEvents() {
             } else if (key == sf::Keyboard::Scan::C) {
                 PressKey(Key::C);
             } else if (key == sf::Keyboard::Scan::P) {
-                PressKey(Key::P);
+                if(GetScene()->isPaused){
+                    PopScene();
+                }else{
+                    PressKey(Key::P);
+                }
             }
         } else if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
             sf::Keyboard::Scan key = keyReleased->scancode;

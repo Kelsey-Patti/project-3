@@ -26,6 +26,7 @@ public:
             InputComponent& input = scene->GetEntityManager().template GetComponent<InputComponent>(c.entity);
 
             if (input.keydown.test(Key::P)) {
+                input.keydown.reset(Key::P);
                 auto newscene = engine->MakeScene();
                 CreatePauseScene(engine, newscene.get(), c.gResourcePath);
                 engine->AddScene(newscene);
@@ -36,6 +37,7 @@ public:
 
 private:
     void CreatePauseScene(EngineView<Components...>* engine, SceneView<Components...>* scene, std::string resources) {
+        scene->isPaused = true;
         scene->GetShaderManager().RegisterShader(resources + "default.frag", "main");
         scene->GetShaderManager().RegisterShader(resources + "pause_background.frag", "pause_background");
         auto& eManager = scene->GetEntityManager();

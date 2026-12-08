@@ -11,6 +11,7 @@ enum tSceneReturn {
 
 template <typename... Components>
 class SceneView {
+	
 public:
 	virtual EntityManager<Components...> &GetEntityManager() = 0;
 	virtual WindowManager &GetWindowManager() = 0;
@@ -18,6 +19,7 @@ public:
 	virtual tSceneReturn DoOneFrame(EngineView<Components...> *engine) = 0;
 	virtual ShaderManager& GetShaderManager() = 0;
 	virtual int GetFrame() = 0;
+	bool isPaused = false;
 };
 
 template <typename... Components>
