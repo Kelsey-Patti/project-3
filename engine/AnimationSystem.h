@@ -39,9 +39,9 @@ public:
                 }
 
                 if (playerT.state == TongueState::Attached) {
-                    if (playerM.velocity.x >0.5) {
+                    if (playerM.velocity.x >0.7) {
                         dir = "R";
-                    } else if (playerM.velocity.x < -0.5) {
+                    } else if (playerM.velocity.x < -0.7) {
                         dir = "L";
                     }else{
                         dir = "N";

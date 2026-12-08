@@ -123,14 +123,12 @@ public:
 
                     float excess = std::min(tongue.tongueLength - tongue.restLength, 10.f);
 
-                CollisionComponent& collision =
-                    entityManager.template GetComponent<CollisionComponent>(id);
+                CollisionComponent& collision =entityManager.template GetComponent<CollisionComponent>(id);
 
                 Point2D pull = excess * tongue.tongueDirection;
 
                 // Prevent pulling through surfaces
                 if ((collision.onCeiling) && pull.y < 0.f) {
-                    tongue.state = TongueState::Retracting;
                     movement.velocity.y = 0.f;
                     continue;
                 }
