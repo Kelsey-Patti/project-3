@@ -47,6 +47,15 @@ public:
         if (tongue.state == TongueState::Extending) {
             float oldLength = tongue.tongueLength;
             tongue.tongueLength = std::min(tongue.tongueLength + tongue.extensionSpeed, tongue.maxLength);
+
+            if (sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
+                auto mousePos = sf::Mouse::getPosition(*window);
+                Point2D target = windowManager.WindowToWorld(Point2D{static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)});
+                Point2D diff = target - mouth;
+                if (Length(diff) > 0.f) {
+                    tongue.tongueDirection = Normalize(diff);
+                }
+            }
             
             for (float i=oldLength; i<=tongue.tongueLength;i += 1.f){
                 Point2D checkPoint = mouth + i * tongue.tongueDirection;
