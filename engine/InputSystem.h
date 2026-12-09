@@ -89,10 +89,14 @@ public:
                         if (input.keydown.test(Key::Right)){
                             if (movement.velocity.x + acceleration <= kMaxRunVelocity) {
                                 movement.velocity.x += acceleration;
+                            } else {
+                                movement.velocity.x = kMaxRunVelocity;
                             }
                         }else if (input.keydown.test(Key::Left)){
                             if (movement.velocity.x - acceleration >= -kMaxRunVelocity) {
                                 movement.velocity.x -= acceleration;
+                            } else {
+                                movement.velocity.x = -kMaxRunVelocity;
                             }
                         }else{
                             if (movement.velocity.x <0){
