@@ -293,6 +293,7 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     scene->GetEntityManager().AddComponent<ECSEngine::GameControllerComponent>(controller, {controller, gResourcePath});
     scene->GetEntityManager().GetComponent<ECSEngine::GameControllerComponent>(controller).level = level;
 
+    scene->GetWindowManager().SetWorldCenter({playerPos.x, playerPos.y - 128.f});
     // Add all systems
     
     auto& sm = scene->GetSystemManager();
