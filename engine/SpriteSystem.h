@@ -66,6 +66,8 @@ public:
 					Rect wBounds = wManager.GetWindowBounds();
 					shader->setUniform("resolution", sf::Vector2f(wBounds.width, wBounds.height));
 					shader->setUniform("time", ((float)scene->GetFrame() + 300) / 60);
+				} else if (batch.first == "goal") {
+					shader->setUniform("time", ((float)scene->GetFrame() + 300) / 60);
 				}
 
 				wManager.GetWindow()->draw(batch.second, states);
