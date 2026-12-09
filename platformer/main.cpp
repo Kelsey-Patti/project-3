@@ -128,7 +128,7 @@ void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMP
                     ECSEngine::CollisionComponent coll{1, dmg, 0, 0, 0, 0, 0, 0, 0, 0, tileBB[cTile], tileBB[cTile]};
                     scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(eTile, coll);
                 }
-                char x4[] = {'v', 'g', 'b', 'd', '7', '^', '>', 'L', 'l', ','};
+                char x4[] = {'v', 'g', 'b', 'd', '7', '^', '>', 'L', 'l', ',', 'x'};
                 char x2[] = {'t'};
                 if (std::find(std::begin(x4), std::end(x4), cTile) != std::end(x4)) {
                     scene->GetEntityManager().GetComponent<ECSEngine::SpriteComponent>(eTile).scale = ECSEngine::Point2D(4, 4);

@@ -274,6 +274,9 @@ private:
             RespawnComponent r = eManager.template GetComponent<RespawnComponent>(e.GetID());
             LocationComponent& l = eManager.template GetComponent<LocationComponent>(e.GetID());
             MovementComponent& m = eManager.template GetComponent<MovementComponent>(e.GetID());
+            auto& tongue = eManager.template GetComponent<TongueComponent>(e.GetID());
+            tongue.state = TongueState::Idle;
+            tongue.tongueLength = 0.f;
 
             l.loc = r.loc;
             m.velocity = {0, 0};
