@@ -8,6 +8,7 @@
 #include "AnimationSystem.h"
 #include "SpriteManager.h"
 #include "CollisionComponent.h"
+#include <functional>
 
 namespace ECSEngine {
 
@@ -18,6 +19,8 @@ public:
         static std::string name = "ControllerSystem";
         return name;
     }
+    using LevelLoader = std::function<void(EngineView<Components...>&,SceneView<Components...>*,int)>; //created with help from chatGPT for switching levels
+    LevelLoader loadLevel;
 
     tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override {
         auto& eManager = scene->GetEntityManager();
@@ -40,6 +43,9 @@ public:
             if (c.objective == std::numeric_limits<EntityID>::max()) {
                 c.objective = eManager.CreateEntity("goal");
                 LocationComponent loc{{100, 100}};
+                if (c.level == 1){
+                    loc.loc = {100, 100};
+                }
                 eManager.template AddComponent<LocationComponent>(c.objective, loc);
                 SpriteComponent sprite;
                 sprite.textureID = sManager.RegisterTexture(c.gResourcePath + "tileset.png", Rect{{180, 164}, 16, 16});
@@ -53,8 +59,14 @@ public:
                 eManager.template AddComponent<CollisionComponent>(c.objective, hitbox);
             } else if (!eManager.IsValid(c.objective)) {
                 auto newscene = engine->MakeScene();
-                CreateTitleScene(engine, newscene.get(), c.gResourcePath);
+                if (c.level <2 &&loadLevel){
+                    loadLevel(*engine, newscene.get(), c.level+1);
+                }else{
+                    CreateTitleScene(engine, newscene.get(), c.gResourcePath);
+                }
                 engine->AddScene(newscene);
+
+                return kContinue;
             }
         }
         return kContinue;

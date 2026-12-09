@@ -10,6 +10,7 @@ struct GameControllerComponent {
     EntityID entity;
     std::string gResourcePath;
     EntityID objective = std::numeric_limits<EntityID>::max();
+    int level = 1;
 };
 
 }

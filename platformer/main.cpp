@@ -153,7 +153,7 @@ void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMP
     }
 }
 
-void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::SceneView<COMPONENTS>* scene) {
+void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::SceneView<COMPONENTS>* scene, int level = 1) {
     
     // Load shaders
     scene->GetShaderManager().RegisterShader(gResourcePath + "default.frag", "main");
@@ -165,7 +165,7 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     LoadMap(engine, scene, gResourcePath, "forest_middle.map", 0);
     LoadMap(engine, scene, gResourcePath, "forest_near.map", 1);
 
-    LoadMap(engine, scene, gResourcePath, "frog_world.map", 2);
+    LoadMap(engine, scene, gResourcePath, "frog_world_"+std::to_string(level)+".map", 2);
 
     // Place player
     ECSEngine::Rect frogBox{{0.f, 0.f}, 32.f, 32.f};
@@ -291,6 +291,7 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     ECSEngine::EntityID controller = scene->GetEntityManager().CreateEntity("controller");
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(controller, {controller});
     scene->GetEntityManager().AddComponent<ECSEngine::GameControllerComponent>(controller, {controller, gResourcePath});
+    scene->GetEntityManager().GetComponent<ECSEngine::GameControllerComponent>(controller).level = level;
 
     // Add all systems
     
@@ -298,6 +299,9 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     sm.AddSystem(std::make_unique<ECSEngine::CollisionLateSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::ControllerSystem<COMPONENTS>>());
+    auto controllerSystem = std::make_unique<ECSEngine::ControllerSystem<COMPONENTS>>();
+    controllerSystem->loadLevel = CreateGameplayScene; //this line was created with the help of AI for switching levels
+    sm.AddSystem(std::move(controllerSystem));
     sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::TongueSystem<COMPONENTS>>());
