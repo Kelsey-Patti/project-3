@@ -1,0 +1,50 @@
+dictionary 2
+v tileset.png 383 387 16 12 0 0 64 48
+t tileset.png 144 272 32 32 0 0 64 64
+^ tileset.png 144 272 16 16 0 0 64 64
+L tileset.png 144 288 16 16 0 0 64 64
+l tileset.png 144 288 16 16 0 0 64 64
+7 tileset.png 160 272 16 16 0 0 64 64
+> tileset.png 160 288 16 16 0 0 64 64
+, tileset.png 160 288 16 16 0 0 64 64
+g tileset.png 100 310 16 16 0 0 64 64
+b tileset.png 100 293 16 16 0 0 64 64
+d tileset.png 100 326 16 16 0 0 64 64
+x tileset.png 352 96 16 16 0 0 64 64
+map origin -93 -1304 tile 64 64 size 18 36
+L>L>L>L>L>L>L>L>L>
+L>L>L>L>L>L>L>L>L>
+L>L>L>L>L>L>L>L>L>
+L>L>L>L>L>L>L>L>L>
+L>L>L>L>L>L>L>L>L>
+L>L>L>L>L>L>L>L>L>
+^7..............^7
+L>..............L>
+^7.vvvvvvvvvvvv.^7
+L>..............L>
+^7..............^7
+L>........vvvvv.L>
+^7..............^7
+L>..............L>
+^7...vvvvvv.....^7
+L>..............L>
+^7..............^7
+L>vvvvv.........L>
+^7..............^7
+L>..............L>
+^7....vvvvvv....^7
+L>..............L>
+^7..............^7
+L>.........vvvvvL>
+^7..............x7
+L>..............x>
+^7....vvvvvv....^7
+L>..............L>
+^7..............^7
+L>vvvvv.........L>
+^7..............^7
+L>......vvvvv...L>
+^7..............^7
+l,bbbbbbbbbbbbbbl,
+gggggggggggggggggg
+dddddddddddddddddd
