@@ -36,15 +36,27 @@ public:
             if (input.keydown.test(Key::P)) {
                 input.keydown.reset(Key::P);
                 auto newscene = engine->MakeScene();
-                CreatePauseScene(engine, newscene.get(), c.gResourcePath);
+                if (scene->isTitle){       
+                    loadLevel(*engine, newscene.get(), 1);
+                }else{
+                    CreatePauseScene(engine, newscene.get(), c.gResourcePath);
+
+                }
                 engine->AddScene(newscene);
+            }
+            if (scene->isTitle){
+                return kContinue;
             }
 
             if (c.objective == std::numeric_limits<EntityID>::max()) {
                 c.objective = eManager.CreateEntity("goal");
                 LocationComponent loc{{100, 100}};
                 if (c.level == 1){
-                    loc.loc = {100, 100};
+                    loc.loc = {419.f, -856.f};
+                }else if (c.level == 2){
+                    loc.loc = {419.f, -1112.f};
+                }else if (c.level == 3){
+                    loc.loc = {419.f, -1368.f};
                 }
                 eManager.template AddComponent<LocationComponent>(c.objective, loc);
                 SpriteComponent sprite;
@@ -58,13 +70,18 @@ public:
                 hitbox.collisionBox = Rect{{0, 0}, 32, 32};
                 eManager.template AddComponent<CollisionComponent>(c.objective, hitbox);
             } else if (!eManager.IsValid(c.objective)) {
-                auto newscene = engine->MakeScene();
-                if (c.level <2 &&loadLevel){
+
+                if (c.level <3 &&loadLevel){
+                    auto newscene = engine->MakeScene();
                     loadLevel(*engine, newscene.get(), c.level+1);
+                    engine->AddScene(newscene);
                 }else{
-                    CreateTitleScene(engine, newscene.get(), c.gResourcePath);
+
+                    for (int l = c.level; l > 0; l--) {
+                        engine->PopScene();
+                    }
                 }
-                engine->AddScene(newscene);
+                
 
                 return kContinue;
             }
@@ -84,8 +101,25 @@ public:
         EntityID frog = eManager.CreateEntity("titleFrog");
         eManager.template AddComponent<LocationComponent>(frog, {{500.f, 75.f}});
         SpriteID frogTexture = engine->GetSpriteManager().RegisterTexture(resources + "frog_spritesheets/frog_green_spritesheet.png", {{64.f, 288.f}, 32.f, 32.f});
+
+        SpriteID sideEye0 = engine->GetSpriteManager().RegisterTexture(resources + "frog_spritesheets/frog_green_spritesheet.png",Rect{{64.f, 288.f}, 32.f, 32.f});
+
+        SpriteID sideEye1 = engine->GetSpriteManager().RegisterTexture(resources + "frog_spritesheets/frog_green_spritesheet.png",Rect{{96.f, 288.f}, 32.f, 32.f});
+
+        Animation pSideEye = {sideEye0, sideEye0, sideEye0, sideEye0,sideEye0, sideEye0, sideEye0, sideEye0,sideEye0, sideEye0, sideEye0, sideEye0,sideEye0, sideEye1, sideEye1, sideEye1,sideEye1, sideEye1, sideEye1, sideEye1};
+
+        engine->GetSpriteManager().RegisterAnimation("sideEye", pSideEye);
         eManager.template AddComponent<SpriteComponent>(frog, {frogTexture, {{0.f, 0.f}, 32.f, 32.f}, false, 2, "main", {12.f, 12.f}});
         eManager.template AddComponent<AnimationComponent>(frog, {0, "sideEye", true, false, 5, 5});
+
+        EntityID controller = eManager.CreateEntity("controller");
+
+        eManager.template AddComponent<InputComponent>(controller, {controller});
+
+        eManager.template AddComponent<GameControllerComponent>(controller, {controller, resources});
+        auto controllerSystem =std::make_unique<ControllerSystem<Components...>>();
+        controllerSystem->loadLevel = loadLevel;
+        scene->GetSystemManager().AddSystem(std::move(controllerSystem));
 
         scene->GetSystemManager().AddSystem(std::make_unique<SpriteSystem<Components...>>());
         scene->GetSystemManager().AddSystem(std::make_unique<AnimationSystem<Components...>>());

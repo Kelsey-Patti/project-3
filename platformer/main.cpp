@@ -170,7 +170,7 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     // Place player
     ECSEngine::Rect frogBox{{0.f, 0.f}, 32.f, 32.f};
     auto frogTile = [frogBox](int row, int col) { return frogBox + ECSEngine::Point2D(32 * row, 32 * col); };
-    ECSEngine::Point2D playerPos(480.f, 512.f);
+    ECSEngine::Point2D playerPos(480.f, 600.f);
     ECSEngine::EntityID player = scene->GetEntityManager().CreateEntity("player");
     scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(player, {playerPos});
     scene->GetEntityManager().AddComponent<ECSEngine::RespawnComponent>(player, {playerPos});
@@ -298,7 +298,6 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     auto& sm = scene->GetSystemManager();
     sm.AddSystem(std::make_unique<ECSEngine::CollisionLateSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
-    sm.AddSystem(std::make_unique<ECSEngine::ControllerSystem<COMPONENTS>>());
     auto controllerSystem = std::make_unique<ECSEngine::ControllerSystem<COMPONENTS>>();
     controllerSystem->loadLevel = CreateGameplayScene; //this line was created with the help of AI for switching levels
     sm.AddSystem(std::move(controllerSystem));
@@ -331,14 +330,14 @@ int main(int argc, char* argv[]) {
     engine.GetSoundManager().RegisterSound(gResourcePath + "sfx_gem.ogg", "sget");
     engine.GetSoundManager().RegisterSound(gResourcePath + "sfx_jump.ogg", "jump");
 
-    auto scene = engine.MakeScene();
-    CreateGameplayScene(engine, scene.get());
-    //CreatePauseScene(engine, scene.get());
-    engine.AddScene(scene);
-    auto titleScene = engine.MakeScene();
     ECSEngine::ControllerSystem<COMPONENTS> controller;
-    controller.CreateTitleScene(&engine, titleScene.get(), gResourcePath);
-    engine.AddScene(titleScene);
+    controller.loadLevel = CreateGameplayScene; //created with the help of ai for switching levels
+    auto scene = engine.MakeScene();
+    controller.CreateTitleScene(&engine, scene.get(), gResourcePath);    
+    engine.AddScene(scene);
+    
+
+    
     scene->GetWindowManager().GetWindow()->setFramerateLimit(60);
     scene->GetWindowManager().SetWorldCenter({0.f, 384.f});
 

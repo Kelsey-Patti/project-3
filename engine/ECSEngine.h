@@ -158,7 +158,7 @@ bool ECSEngine<Components...>::ProcessEvents() {
             } else if (key == sf::Keyboard::Scan::C) {
                 PressKey(Key::C);
             } else if (key == sf::Keyboard::Scan::P) {
-                if(GetScene()->isPaused || GetScene()->isTitle){
+                if(GetScene()->isPaused){
                     PopScene();
                 }else{
                     PressKey(Key::P);
