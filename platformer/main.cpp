@@ -266,13 +266,11 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
         score.digitTextureID[i] = engine.GetSpriteManager().RegisterTexture(gResourcePath + "spritesheet-tiles-default.png", r);
     }
 
-    for (int i = 0; i<3; i++){
-        ECSEngine::EntityID digit = scene->GetEntityManager().CreateEntity("digit");
-        scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(digit, {{10+(i*64), 10}});
-        scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(digit, {score.digitTextureID[0], ECSEngine::Rect{{0.f, 0.f}, 64.f, 64.f}, false, 127, "main"});
-        score.digitID[i] = digit;
+    ECSEngine::EntityID digit = scene->GetEntityManager().CreateEntity("digit");
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(digit, {{10.f, 10.f}});
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(digit, {score.digitTextureID[level], ECSEngine::Rect{{0.f, 0.f}, 64.f, 64.f}, false, 127, "main"});
 
-    }
+    
     
 
     // Setup Camera
