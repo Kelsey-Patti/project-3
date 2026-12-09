@@ -44,14 +44,17 @@ void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMP
     std::string line;
     std::smatch m;
 
-    const std::regex dict("dictionary (\\d)");
+    std::string dictRegex{"dictionary (\\d)"};
+    const std::regex dict(dictRegex);
+    std::cout << dictRegex << "\n";
     if (!map.is_open()) {
         std::cerr << "Cannot open: " << path + file << std::endl;
         return;
     }
 
     if (!std::getline(map, line) || !std::regex_match(line, m, dict)) {
-        std::cerr << "Invalid map header: " << file << std::endl;
+        std::cerr << "Invalid map header: " << file << "\n";
+        std::cerr << line << "|\n";
         return;
     }
     int type = std::stoi(m[1].str());
