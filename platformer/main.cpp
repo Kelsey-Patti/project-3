@@ -158,6 +158,7 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     // Load shaders
     scene->GetShaderManager().RegisterShader(gResourcePath + "default.frag", "main");
     scene->GetShaderManager().RegisterShader(gResourcePath + "rain.frag", "rain");
+    scene->GetShaderManager().RegisterShader(gResourcePath + "goal.frag", "goal");
 
     // Load maps
     LoadMap(engine, scene, gResourcePath, "forest_far.map", -1);

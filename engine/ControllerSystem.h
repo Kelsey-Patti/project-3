@@ -6,6 +6,8 @@
 #include "ControllerComponent.h"
 #include "Keyboard.h"
 #include "AnimationSystem.h"
+#include "SpriteManager.h"
+#include "CollisionComponent.h"
 
 namespace ECSEngine {
 
@@ -18,18 +20,40 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override {
-        ComponentStorage<GameControllerComponent>& gControllers = scene->GetEntityManager().template GetComponentStorage<GameControllerComponent>();
+        auto& eManager = scene->GetEntityManager();
+        auto& sManager = engine->GetSpriteManager();
+        ComponentStorage<GameControllerComponent>& gControllers = eManager.template GetComponentStorage<GameControllerComponent>();
         for (size_t i = 0; i < gControllers.mStorage.size(); i++) {
             if (!gControllers.mValid[i]) {
                 continue;
             }
             GameControllerComponent& c = gControllers.mStorage[i];
-            InputComponent& input = scene->GetEntityManager().template GetComponent<InputComponent>(c.entity);
+            InputComponent& input = eManager.template GetComponent<InputComponent>(c.entity);
 
             if (input.keydown.test(Key::P)) {
                 input.keydown.reset(Key::P);
                 auto newscene = engine->MakeScene();
                 CreatePauseScene(engine, newscene.get(), c.gResourcePath);
+                engine->AddScene(newscene);
+            }
+
+            if (c.objective == std::numeric_limits<EntityID>::max()) {
+                c.objective = eManager.CreateEntity("goal");
+                LocationComponent loc{{100, 100}};
+                eManager.template AddComponent<LocationComponent>(c.objective, loc);
+                SpriteComponent sprite;
+                sprite.textureID = sManager.RegisterTexture(c.gResourcePath + "tileset.png", Rect{{180, 164}, 16, 16});
+                sprite.bounds = Rect{{0, 0}, 64, 64};
+                sprite.worldSpace = true;
+                sprite.scale = {4, 4};
+                sprite.shader = "goal";
+                eManager.template AddComponent<SpriteComponent>(c.objective, sprite);
+                CollisionComponent hitbox;
+                hitbox.collisionBox = Rect{{0, 0}, 32, 32};
+                eManager.template AddComponent<CollisionComponent>(c.objective, hitbox);
+            } else if (!eManager.IsValid(c.objective)) {
+                auto newscene = engine->MakeScene();
+                CreateTitleScene(engine, newscene.get(), c.gResourcePath);
                 engine->AddScene(newscene);
             }
         }
