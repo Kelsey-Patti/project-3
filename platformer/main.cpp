@@ -154,7 +154,6 @@ void LoadMap(ECSEngine::EngineView<COMPONENTS>& engine,ECSEngine::SceneView<COMP
 }
 
 void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::SceneView<COMPONENTS>* scene, int level = 1) {
-    
     // Load shaders
     scene->GetShaderManager().RegisterShader(gResourcePath + "default.frag", "main");
     scene->GetShaderManager().RegisterShader(gResourcePath + "rain.frag", "rain");
@@ -177,7 +176,7 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     scene->GetEntityManager().AddComponent<ECSEngine::MovementComponent>(player, {{0, 0}});
     scene->GetEntityManager().AddComponent<ECSEngine::GravityComponent>(player, {{0.f, 1.5f}, 0});
     scene->GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(player, {0, {}, {}});
-    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(34.f, 78.f), 62.f, 50.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 78.f), 64.f, 50.f}});
+    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(player, {0, 1, 0, 0, 0, 0, 0, 0, 0, 0, ECSEngine::Rect{ECSEngine::Point2D(34.f, 78.f), 62.f, 50.f}, ECSEngine::Rect{ECSEngine::Point2D(32.f, 78.f), 64.f, 50.f}});
     ECSEngine::SpriteID playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath + "frog_spritesheets/frog_green_spritesheet.png", frogTile(0, 0));
     scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(player, {playerSprite,ECSEngine::Rect{{32.f, 32.f}, 64.f, 64.f},true,2,"main",{4.f, 4.f}});    
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(player, {player});
@@ -310,7 +309,6 @@ void CreateGameplayScene(ECSEngine::EngineView<COMPONENTS>& engine, ECSEngine::S
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::TongueRenderSystem<COMPONENTS>>());
-    
 }
 
 int main(int argc, char* argv[]) {

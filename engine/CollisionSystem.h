@@ -89,8 +89,10 @@ public:
                                     }
                                 }
                                 if (c2.onGround) {
-                                    MovementComponent& m2 = eManager.template GetComponent<MovementComponent>(e2.GetID());
-                                    m2.velocity.y = 0;
+                                    if (eManager.template HasComponent<MovementComponent>(e2.GetID())) {
+                                        MovementComponent& m2 = eManager.template GetComponent<MovementComponent>(e2.GetID());
+                                        m2.velocity.y = 0;
+                                    }
                                     if (!c2.prevOnGround && fx) {
                                         eManager.template GetComponent<CameraShake>(e2.GetID()).offset.y = screenShake;
                                         engine->GetSoundManager().GetSound("land").play();
@@ -104,15 +106,6 @@ public:
                                 if (c2.onRightWall && !c2.prevOnRightWall && fx) {
                                     eManager.template GetComponent<CameraShake>(e2.GetID()).offset.x = screenShake;
                                     engine->GetSoundManager().GetSound("wall").play();
-                                }
-                            } else {
-                                // not the player, bounce
-                                MovementComponent& m2 = eManager.template GetComponent<MovementComponent>(e2.GetID());
-                                if (c2.onGround && !c2.prevOnGround) {
-                                    m2.velocity = m2.velocity * Point2D{1.f, -0.6f};
-                                }
-                                if ((c2.onLeftWall && !c2.prevOnLeftWall) || (c2.onRightWall && !c2.prevOnRightWall)) {
-                                    m2.velocity = m2.velocity * Point2D{-0.6f, 1.f};
                                 }
                             }
                         }
@@ -132,8 +125,10 @@ public:
                                     }
                                 }
                                 if (c1.onGround) {
-                                    MovementComponent& m1 = eManager.template GetComponent<MovementComponent>(e1.GetID());
-                                    m1.velocity.y = 0;
+                                    if (eManager.template HasComponent<MovementComponent>(e1.GetID())) {
+                                        MovementComponent& m1 = eManager.template GetComponent<MovementComponent>(e1.GetID());
+                                        m1.velocity.y = 0;
+                                    }
                                     if (!c1.prevOnGround && fx) {
                                         eManager.template GetComponent<CameraShake>(e1.GetID()).offset.y = screenShake;
                                         engine->GetSoundManager().GetSound("land").play();
@@ -147,43 +142,14 @@ public:
                                     eManager.template GetComponent<CameraShake>(e1.GetID()).offset.x = screenShake;
                                     engine->GetSoundManager().GetSound("wall").play();
                                 }
-                            } else {
-                                // not the player, bounce
-                                MovementComponent& m1 = eManager.template GetComponent<MovementComponent>(e1.GetID());
-                                if (c1.onGround && !c1.prevOnGround) {
-                                    std::cout << m1.velocity << "\n";
-                                    m1.velocity = m1.velocity * Point2D{1.f, -0.6f};
-                                }
-                                if ((c1.onLeftWall && !c1.prevOnLeftWall) || (c1.onRightWall && !c1.prevOnRightWall)) {
-                                    m1.velocity = m1.velocity * Point2D{-0.6f, 1.f};
-                                }
                             }
                         } else {
                             // both dynamic
-                            if (eManager.template HasComponent<ScoreComponent>(e1.GetID())) {
-                                // collect e2
-                                eManager.RemoveEntity(e2.GetID());
-                                eManager.template GetComponent<ScoreComponent>(e1.GetID()).score++;
-                                engine->GetSoundManager().GetSound("sget").play();
-                            } else if (eManager.template HasComponent<ScoreComponent>(e2.GetID())) {
-                                // collect e1
-                                eManager.RemoveEntity(e1.GetID());
-                                eManager.template GetComponent<ScoreComponent>(e2.GetID()).score++;
-                                engine->GetSoundManager().GetSound("sget").play();
-                            } else {
-                                // 2 stars - bounce
-                                MovementComponent& m1 = eManager.template GetComponent<MovementComponent>(e1.GetID());
-                                MovementComponent& m2 = eManager.template GetComponent<MovementComponent>(e2.GetID());
-                                // Point2D dirMul{0.6f, -0.6f};
-                                // Point2D onSurface1{(1 - c1.onLeftWall) * (1 - c1.onRightWall), 1 - c1.onGround};
-                                // Point2D onSurface2{(1 - c2.onLeftWall) * (1 - c2.onRightWall), 1 - c2.onGround};
-                                // m1.velocity = m1.velocity * dirMul;
-                                // m2.velocity = m2.velocity * dirMul;
-                                // l1.loc = l1.loc + m1.velocity * onSurface1;
-                                // l2.loc = l2.loc + m2.velocity * onSurface2;
-                                StaticDynamicCollide(e1, e2, engine, scene);
-                                m1.velocity = {0, 0};
-                                m2.velocity = {0, 0};
+                            if (c1.doesDamage) {
+                                Damage(e2, eManager);
+                            }
+                            if (c2.doesDamage) {
+                                Damage(e1, eManager);
                             }
                         }
                     }
@@ -203,8 +169,6 @@ private:
         CollisionComponent& c1 = eManager.template GetComponent<CollisionComponent>(staticO.GetID());
         CollisionComponent& c2 = eManager.template GetComponent<CollisionComponent>(dynamic.GetID());
 
-        //fix stuck on corners
-        MovementComponent& movement =eManager.template GetComponent<MovementComponent>(dynamic.GetID());
         bool isPlayer = eManager.template HasComponent<ScoreComponent>(dynamic.GetID());
 
         std::vector<bool> oldOverlaps{false, false, false, false};
@@ -225,8 +189,11 @@ private:
 
         if (oldOverlaps[2] && !oldOverlaps[0] && !oldOverlaps[1]) {
             c2.onCeiling = 1;
-            if (isPlayer && movement.velocity.y < 0.f) {
-                movement.velocity.y = 0.f;
+            if (isPlayer && eManager.template HasComponent<MovementComponent>(dynamic.GetID())) {
+                MovementComponent& movement = eManager.template GetComponent<MovementComponent>(dynamic.GetID());
+                if (movement.velocity.y < 0.f) {
+                    movement.velocity.y = 0.f;
+                }
             }
             //float diff = c2.collisionBox.topLeft.y - (c1.collisionBox.topLeft.y + c1.collisionBox.height);
             float diff = dynamicBox.topLeft.y- (staticBox.topLeft.y + staticBox.height);
@@ -252,16 +219,22 @@ private:
 
         else if (oldOverlaps[1]) {
             c2.onRightWall = 1;
-            if (isPlayer && movement.velocity.x > 0.f) {
-                movement.velocity.x = 0.f;
+            if (isPlayer && eManager.template HasComponent<MovementComponent>(dynamic.GetID())) {
+                MovementComponent& movement = eManager.template GetComponent<MovementComponent>(dynamic.GetID());
+                if (movement.velocity.x > 0.f) {
+                    movement.velocity.x = 0.f;
+                }
             }
             float diff = dynamicBox.topLeft.x + dynamicBox.width - staticBox.topLeft.x;
             LocationComponent& l2 = eManager.template GetComponent<LocationComponent>(dynamic.GetID());
             l2.loc = l2.loc - Point2D{diff + 1, 0.f};
         } else if (oldOverlaps[0]) {
             c2.onLeftWall = 1;
-            if (isPlayer && movement.velocity.x < 0.f) {
-                movement.velocity.x = 0.f;
+            if (isPlayer && eManager.template HasComponent<MovementComponent>(dynamic.GetID())) {
+                MovementComponent& movement = eManager.template GetComponent<MovementComponent>(dynamic.GetID());
+                if (movement.velocity.x < 0.f) {
+                    movement.velocity.x = 0.f;
+                }
             }
             float diff = dynamicBox.topLeft.x - (staticBox.topLeft.x + staticBox.width);
             LocationComponent& l2 = eManager.template GetComponent<LocationComponent>(dynamic.GetID());

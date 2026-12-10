@@ -68,15 +68,16 @@ public:
                 eManager.template AddComponent<SpriteComponent>(c.objective, sprite);
                 CollisionComponent hitbox;
                 hitbox.collisionBox = Rect{{0, 0}, 32, 32};
+                hitbox.doesDamage = 0;
+                hitbox.staticEntity = 0;
                 eManager.template AddComponent<CollisionComponent>(c.objective, hitbox);
             } else if (!eManager.IsValid(c.objective)) {
-
-                if (c.level <3 &&loadLevel){
+                if (c.level < 3 &&loadLevel){
+                    c.level++;
                     auto newscene = engine->MakeScene();
-                    loadLevel(*engine, newscene.get(), c.level+1);
+                    loadLevel(*engine, newscene.get(), c.level);
                     engine->AddScene(newscene);
                 }else{
-
                     for (int l = c.level; l > 0; l--) {
                         engine->PopScene();
                     }
