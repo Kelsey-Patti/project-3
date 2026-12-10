@@ -27,20 +27,16 @@ template <typename... Components>
 class ECSScene : public SceneView<Components...>
 {
 public:
-	EntityManager<Components...> &GetEntityManager() override
-	{
+	EntityManager<Components...> &GetEntityManager() override{
 		return mEntityManager;
 	}
-	WindowManager &GetWindowManager() override
-	{
+	WindowManager &GetWindowManager() override{
 		return mWindowManager;
 	}
-	SystemManager<Components...> &GetSystemManager() override
-	{
+	SystemManager<Components...> &GetSystemManager() override{
 		return mSystemManager;
 	}
-	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine) override
-	{
+	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine) override{
 		if (mSystemManager.Run(engine, this) == kExit)
 			return kSceneDone;
 		++frame;

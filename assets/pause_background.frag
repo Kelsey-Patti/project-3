@@ -1,3 +1,5 @@
+//adapted from:https://www.shadertoy.com/view/4dXXzN
+
 uniform float time;
 uniform vec2 resolution;
 

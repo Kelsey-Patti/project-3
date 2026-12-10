@@ -34,6 +34,7 @@ public:
         Point2D mouth = location.loc + Point2D{64.f, 100.f}; 
 
         if (tongue.state == TongueState::Idle && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
+            //some tongue physics were adjusted using the help of AI
             auto mousePos = sf::Mouse::getPosition(*window);
             Point2D target = windowManager.WindowToWorld(Point2D{static_cast<float>(mousePos.x), static_cast<float>(mousePos.y)});
             Point2D diff = target - mouth;

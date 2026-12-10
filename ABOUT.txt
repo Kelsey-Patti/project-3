@@ -1,0 +1,65 @@
+Implementation notes:
+
+The ECSEngine now uses a scene-based structure. Each scene contains its own EntityManager, SystemManager and WindowManager.
+Resources such as sprites and sounds can be accessed through the engine. Scenes are added and removed from a scene stack to 
+allow transitions between the main menu, gameplay and pause screen.
+
+Systems now receive both an EngineView and a SceneView, allowing them to access resources from the engine while operating on 
+entities within the current scene.
+
+ControllerSystem handles transitions between scenes and levels. A function callback is used to allow ControllerSystem to call 
+CreateGameplayScene without directly depending on its implementation in main.cpp.
+
+The SpriteComponent stores additional information about the layer, shader and scale of each sprite. Layers are used to implement 
+parallax backgrounds that move at different speeds relative to the camera.
+
+AnimationComponent stores the current animation, frame, animation speed and whether the animation repeats. A drawing offset 
+allows animations of different sizes to be aligned without changing the entity's location or collision bounds.
+
+TongueSystem implements the frog's tongue mechanic. The tongue can attach to surfaces and pull the player towards the attachment 
+point. Different animations are used depending on the direction the frog is being pulled. These animations are not played while 
+the frog is touching the ground.
+
+TongueRenderSystem handles drawing the tongue separately from the player's sprite.
+
+SpawnSystem is used to create particle effects, including particles associated with the frog's tongue.
+
+The gameplay scene accepts a level parameter that determines which map is loaded. When transitioning between levels, the camera 
+is initialized relative to the player's starting position.
+
+The game uses custom fragment shaders to provide visual effects. Shader uniforms are used to pass information such as time and 
+window resolution to the shaders.
+
+Division of work:
+AnimationSystem: Implemented by John
+ControllerSystem: Implemented by John
+TongueSystem: Implemented by Kelsey
+TongueRenderSystem: Implemented by Kelsey
+ShaderManager: Implemented by John
+Main Menu: Implemented by Kelsey
+Pause Screen: Implemented by Kelsey
+Parallax Backgrounds: Implemented by Kelsey
+Sprite Animations: Implemented by John
+Particle Effects: Implemented by John
+Scenes: Implemented by Both
+
+Most systems listed above had small bugfixes from both people even if
+they were largely implemented by 1 person. The above list is therefore
+a general overview, not exclusive fact.
+
+Additional code support:
+cppreference.com
+ChatGPT — Debugging assistance, explanations, code suggestions, and code review.
+
+AI Use and Prompts: (sections of code sometimes included with prompts)
+    1. How can I make my frog use its tongue to pull itself towards a platform?
+    2. How can I draw the tongue between the frog and the point it is attached to?
+    3. Why am I getting an error saying AnimationSystem is not found?
+    4. Why am I getting an error saying CreatePauseScene is undeclared?
+    5. How can I call CreateGameplayScene from my ControllerSystem?
+
+Code taken from AI is marked with comments 
+    
+ChatGPT was useful for explaining unfamiliar concepts, identifying potential bugs, 
+and occasionally suggesting ways to implement or improve certain features. AI was 
+most useful as a debugging tool.
