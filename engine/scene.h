@@ -14,10 +14,10 @@ class SceneView {
 	
 public:
 	// The EntityManager, SystemManager, WindowManager and
-	// ShaderManager are owned by the scene.
+	// ShaderManager are owned by the scene
 	// References returned by the following getters remain valid
 	// for the lifetime of the scene and should not be retained
-	// after the scene is destroyed.
+	// after the scene is destroyed
 	virtual EntityManager<Components...> &GetEntityManager() = 0;
 	virtual WindowManager &GetWindowManager() = 0;
 	virtual SystemManager<Components...> &GetSystemManager() = 0;
