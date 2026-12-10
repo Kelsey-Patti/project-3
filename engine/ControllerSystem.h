@@ -57,6 +57,8 @@ public:
                     loc.loc = {419.f, -1112.f};
                 }else if (c.level == 3){
                     loc.loc = {169.f, -1300.f};
+                } else if (c.level == 4) {
+                    loc.loc = {169.f, -2100.f};
                 }
                 eManager.template AddComponent<LocationComponent>(c.objective, loc);
                 SpriteComponent sprite;
@@ -72,7 +74,7 @@ public:
                 hitbox.staticEntity = 0;
                 eManager.template AddComponent<CollisionComponent>(c.objective, hitbox);
             } else if (!eManager.IsValid(c.objective)) {
-                if (c.level < 3 &&loadLevel){
+                if (c.level < 4 && loadLevel){
                     c.level++;
                     auto newscene = engine->MakeScene();
                     loadLevel(*engine, newscene.get(), c.level);
