@@ -16,6 +16,12 @@ using Animation = std::vector<SpriteID>;
 
 class SpriteManager {
 public:
+
+    // GetSprite: References may become invalid when new sprites are registered.
+
+    // GetTexture: Valid for the lifetime of the SpriteManager.
+
+    // GetAnimation: Owned by the SpriteManager.
     SpriteManager();
     ~SpriteManager() = default;
     // creates a sprite using the provided texturePath and sourceRect and returns the associated SpriteID
