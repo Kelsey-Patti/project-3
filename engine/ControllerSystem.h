@@ -52,11 +52,11 @@ public:
                 c.objective = eManager.CreateEntity("goal");
                 LocationComponent loc{{100, 100}};
                 if (c.level == 1){
-                    loc.loc = {419.f, -856.f};
+                    loc.loc = {169.f, -1152.f};
                 }else if (c.level == 2){
                     loc.loc = {419.f, -1112.f};
                 }else if (c.level == 3){
-                    loc.loc = {419.f, -1368.f};
+                    loc.loc = {169.f, -1300.f};
                 }
                 eManager.template AddComponent<LocationComponent>(c.objective, loc);
                 SpriteComponent sprite;
