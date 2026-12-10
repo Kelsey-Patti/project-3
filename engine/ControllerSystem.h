@@ -139,10 +139,8 @@ private:
 
         EntityID pauseText = eManager.CreateEntity("pausedText");
         SpriteID pauseTexture = engine->GetSpriteManager().RegisterTexture(resources + "paused_text.png", {{296.f, 376.f}, 1328.f, 272.f});
-        eManager.template AddComponent<LocationComponent>(pauseText, {{150.f, 384.f-32.f}});
+        eManager.template AddComponent<LocationComponent>(pauseText, {{50.f, 200.f}});
         eManager.template AddComponent<SpriteComponent>(pauseText, {pauseTexture, {{0.f, 0.f}, 256.f, 64.f}, false, 2, "main", {0.25f, 0.25f}});
-
-
 
         EntityID frog = eManager.CreateEntity("pausedFrog");
         eManager.template AddComponent<LocationComponent>(frog, {{500.f, 75.f}});
@@ -155,6 +153,11 @@ private:
         SpriteID bgTexture = engine->GetSpriteManager().RegisterTexture(resources + "forest_far.png",{{0.f, 0.f}, 1.f, 1.f});
         eManager.template AddComponent<LocationComponent>(background, {{0.f, 0.f}});
         eManager.template AddComponent<SpriteComponent>(background,{bgTexture,{{0.f, 0.f}, 1024.f, 768.f},false,0,"pause_background", {1024.f, 768.f}});
+
+        EntityID instructions = eManager.CreateEntity("instructions");
+        SpriteID instructionTexture = engine->GetSpriteManager().RegisterTexture(resources+"paused_instructions.png", {{0.f,0.f}, 1024.f, 768.f});
+        eManager.template AddComponent<LocationComponent>(instructions, {{0.f, 0.f}});
+        eManager.template AddComponent<SpriteComponent>(instructions,{instructionTexture, {{0.f, 0.f}, 1024.f, 768.f},false, 0, "main", {1.f, 1.f}});
 
         scene->GetSystemManager().AddSystem(std::make_unique<AnimationSystem<Components...>>());
         scene->GetSystemManager().AddSystem(std::make_unique<SpriteSystem<Components...>>());
