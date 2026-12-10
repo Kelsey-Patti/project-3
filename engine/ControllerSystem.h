@@ -59,6 +59,8 @@ public:
                     loc.loc = {169.f, -1300.f};
                 } else if (c.level == 4) {
                     loc.loc = {169.f, -2100.f};
+                } else if (c.level == 5) {
+                    loc.loc = {468.f, -2480.f};
                 }
                 eManager.template AddComponent<LocationComponent>(c.objective, loc);
                 SpriteComponent sprite;
