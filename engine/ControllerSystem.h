@@ -74,7 +74,7 @@ public:
                 hitbox.staticEntity = 0;
                 eManager.template AddComponent<CollisionComponent>(c.objective, hitbox);
             } else if (!eManager.IsValid(c.objective)) {
-                if (c.level < 4 && loadLevel){
+                if (c.level < 5 && loadLevel){
                     c.level++;
                     auto newscene = engine->MakeScene();
                     loadLevel(*engine, newscene.get(), c.level);
