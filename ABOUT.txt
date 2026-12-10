@@ -30,6 +30,8 @@ is initialized relative to the player's starting position.
 The game uses custom fragment shaders to provide visual effects. Shader uniforms are used to pass information such as time and 
 window resolution to the shaders.
 
+There are 5 levels ranging from easy to very hard. The goal of the game is to reach the end of each level.
+
 Division of work:
 AnimationSystem: Implemented by John
 ControllerSystem: Implemented by John
