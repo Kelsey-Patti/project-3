@@ -54,7 +54,7 @@ public:
                 if (c.level == 1){
                     loc.loc = {169.f, -1152.f};
                 }else if (c.level == 2){
-                    loc.loc = {419.f, -1112.f};
+                    loc.loc = {600.f, -1220.f};
                 }else if (c.level == 3){
                     loc.loc = {169.f, -1300.f};
                 } else if (c.level == 4) {
@@ -74,7 +74,7 @@ public:
                 hitbox.staticEntity = 0;
                 eManager.template AddComponent<CollisionComponent>(c.objective, hitbox);
             } else if (!eManager.IsValid(c.objective)) {
-                if (c.level < 4 && loadLevel){
+                if (c.level < 5 && loadLevel){
                     c.level++;
                     auto newscene = engine->MakeScene();
                     loadLevel(*engine, newscene.get(), c.level);
